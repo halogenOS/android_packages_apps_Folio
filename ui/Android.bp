@@ -1,0 +1,51 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+genrule {
+    name: "folio-icon-drawables-res",
+    tools: [
+        "folio-icon-drawables",
+        "soong_zip",
+    ],
+    srcs: [
+        "icons.properties",
+        ":lucide-icons-svg",
+    ],
+    out: ["icon-drawables.zip"],
+    cmd: "$(location folio-icon-drawables) $(genDir)/res $(in) && " +
+        "$(location soong_zip) -o $(out) -C $(genDir)/res -D $(genDir)/res",
+}
+
+genrule {
+    name: "folio-lucide-license-asset",
+    srcs: [":lucide-icons-license"],
+    out: ["licenses/lucide"],
+    cmd: "cp $(in) $(out)",
+}
+
+android_library {
+    name: "folio-ui",
+    defaults: ["folio-compose-defaults"],
+    srcs: ["src/main/kotlin/**/*.kt"],
+    resource_dirs: ["src/main/res"],
+    resource_zips: [":folio-icon-drawables-res"],
+    assets: [":folio-lucide-license-asset"],
+    static_libs: [
+        "folio-edit",
+        "folio-inspection",
+        "androidx.compose.ui_ui",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.material3_material3",
+    ],
+}
+
+android_robolectric_test {
+    name: "folio-ui-tests",
+    srcs: ["src/test/kotlin/**/*.kt"],
+    static_libs: [
+        "folio-ui",
+        "junit",
+    ],
+    associates: ["folio-ui"],
+    instrumentation_for: "Folio",
+}

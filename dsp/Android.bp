@@ -1,0 +1,73 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+wire_codes = ["native/codes/*.properties"]
+
+genrule {
+    name: "folio-wire-codes-kotlin",
+    tools: ["folio-wire-codes"],
+    srcs: wire_codes,
+    out: [
+        "FailureCodes.kt",
+        "FilterStyleCodes.kt",
+        "AdjustmentCodes.kt",
+        "SpeakerCodes.kt",
+    ],
+    cmd: "$(location folio-wire-codes) kotlin $(genDir) $(in)",
+}
+
+genrule {
+    name: "folio-wire-codes-rust",
+    tools: ["folio-wire-codes"],
+    srcs: wire_codes,
+    out: [
+        "failure.rs",
+        "filter_style.rs",
+        "adjustment.rs",
+        "speaker.rs",
+    ],
+    cmd: "$(location folio-wire-codes) rust $(genDir) $(in)",
+}
+
+java_library {
+    name: "folio-dsp",
+    defaults: ["folio-defaults"],
+    srcs: [
+        "src/main/kotlin/**/*.kt",
+        ":folio-wire-codes-kotlin",
+    ],
+    static_libs: [
+        "folio-dsp-model",
+        "folio-edit",
+    ],
+}
+
+rust_defaults {
+    name: "folio-native-defaults",
+    crate_name: "folio_native",
+    srcs: [
+        "native/src/lib.rs",
+        ":folio-wire-codes-rust",
+    ],
+    edition: "2024",
+    lints: "vendor",
+    clippy_lints: "none",
+}
+
+rust_ffi_shared {
+    name: "libfolio_native",
+    defaults: ["folio-native-defaults"],
+    sdk_version: "current",
+    min_sdk_version: "35",
+    prefer_rlib: true,
+    ld_flags: ["-Wl,-z,max-page-size=16384"],
+}
+
+rust_test {
+    name: "folio-native-tests",
+    defaults: ["folio-native-defaults"],
+    host_supported: true,
+    test_options: {
+        unit_test: true,
+    },
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="video_frame_tab">Frame</string>
+    <string name="video_frame_crop">Crop</string>
+    <string name="video_frame_crop_area">Crop area</string>
+    <string name="video_frame_rotate">Rotate</string>
+    <string name="video_frame_flip_horizontal">Flip horizontally</string>
+    <string name="video_frame_flip_vertical">Flip vertically</string>
+</resources>

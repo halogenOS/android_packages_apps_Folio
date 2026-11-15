@@ -1,0 +1,18 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+java_binary_host {
+    name: "folio-wire-codes",
+    srcs: ["src/main/kotlin/org/halogenos/apps/folio/build/codes/*.kt"],
+    main_class: "org.halogenos.apps.folio.build.codes.GenerateWireCodesKt",
+}
+
+java_binary_host {
+    name: "folio-icon-drawables",
+    srcs: ["src/main/kotlin/org/halogenos/apps/folio/build/icons/*.kt"],
+    static_libs: [
+        "metalava-gradle-plugin-deps",
+        "guava",
+    ],
+    main_class: "org.halogenos.apps.folio.build.icons.GenerateIconDrawablesKt",
+}

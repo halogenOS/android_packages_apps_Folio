@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="video_save_sheet_title">Save a copy</string>
+    <string name="video_save_copy">Save a copy</string>
+    <string name="video_save_original_note">Uses the resolution, frame rate and codec of the original.</string>
+    <string name="video_save_estimated_size">About %1$s</string>
+    <string name="video_save_free_space">%1$s free</string>
+    <string name="video_save_storage_short">Needs %1$s, %2$s free</string>
+    <string name="video_save_storage_low">Not enough storage</string>
+    <string name="video_save_another_running">Another video is being saved: %1$d%%</string>
+    <string name="video_save_resolving">Checking what this device can save</string>
+    <string name="video_save_source_encrypted">This video is encrypted, so it cannot be saved.</string>
+    <string name="video_save_source_subtitles">This video has subtitles, which cannot be saved.</string>
+    <string name="video_save_source_other_track">This video has a track that cannot be saved.</string>
+    <string name="video_save_unsupported_combination">This device cannot save these settings</string>
+    <string name="video_save_unsupported_output">Not supported on this device: %1$s</string>
+    <string name="video_save_unsupported_choices">Choices that work</string>
+    <string name="video_save_remedy_software">Software encoder</string>
+    <string name="video_save_remedy_frame_rate">%1$d fps</string>
+    <string name="video_save_remedy_short_side">%1$dp</string>
+    <string name="video_save_size_and_rate">%1$dp · %2$d fps</string>
+    <string name="video_save_size">%1$dp</string>
+    <string name="video_save_summary">%1$s · %2$s</string>
+    <string name="video_save_codec_unknown">Codec of the original</string>
+    <string name="video_save_software_estimate">Can take much longer on this device</string>
+    <string name="video_save_hdr_conversion">This HDR video becomes SDR</string>
+    <string name="video_save_preview_without_effects">The preview shows this video without effects</string>
+    <string name="video_save_notification_rationale">Saving progress can show when you leave the app</string>
+    <string name="video_save_no_quality_loss">No video quality loss</string>
+    <string name="video_save_re_encoded">Re-encoded</string>
+    <plurals name="video_save_estimated_minutes">
+        <item quantity="one">About %1$d minute</item>
+        <item quantity="other">About %1$d minutes</item>
+    </plurals>
+    <string name="video_saved_title">Saved a copy</string>
+    <string name="video_saved_original_kept">Original kept</string>
+    <string name="video_saved_open_copy">Open copy</string>
+    <string name="video_saved_done">Done</string>
+    <string name="video_saved_open_failed">No app could open the copy.</string>
+    <string name="video_save_audio_saved">Audio saved</string>
+    <string name="video_save_frame_saved">Frame saved as a photo</string>
+    <string name="video_save_frame_failed">The frame was not saved. Try again.</string>
+    <string name="video_save_refused_another_running">Another save is running. Try again when it finishes.</string>
+    <string name="video_save_open">Open</string>
+    <string name="video_codec_avc" translatable="false">H.264</string>
+    <string name="video_codec_hevc" translatable="false">H.265</string>
+    <string name="video_codec_av1" translatable="false">AV1</string>
+    <string name="video_codec_vp9" translatable="false">VP9</string>
+    <string name="video_codec_mpeg4" translatable="false">MPEG-4</string>
+    <string name="video_codec_h263" translatable="false">H.263</string>
+</resources>

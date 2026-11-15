@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="video_editor_speed">Speed</string>
+    <string name="video_editor_speed_keep_pitch">Keep pitch</string>
+    <string name="video_editor_speed_reset">Reset speed</string>
+    <string name="video_editor_speed_factor">%1$s×</string>
+    <string name="video_editor_speed_needs_part">Select a part first</string>
+    <string name="video_editor_speed_preview_unavailable">Speed changes cannot be previewed on this device</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name" translatable="false">Folio</string>
+    <string name="media_missing">This photo or video no longer exists.</string>
+    <string name="media_not_media">This file is not a photo or video.</string>
+    <string name="media_denied">This app was not allowed to open this file.</string>
+    <string name="media_unavailable">The media storage did not respond.</string>
+    <string name="saved_copy">The edited copy was saved.</string>
+    <string name="export_channel">Saving edits</string>
+    <string name="export_progress">%1$d%% · %2$s</string>
+</resources>

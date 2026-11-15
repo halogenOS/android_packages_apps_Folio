@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="video_markup">Markup</string>
+    <string name="video_markup_drawing">Drawing on the video</string>
+    <string name="video_markup_select">Select</string>
+    <string name="video_markup_eraser">Eraser</string>
+    <string name="video_markup_pen">Pen</string>
+    <string name="video_markup_pencil">Pencil</string>
+    <string name="video_markup_highlighter">Highlighter</string>
+    <string name="video_markup_line">Line</string>
+    <string name="video_markup_arrow">Arrow</string>
+    <string name="video_markup_rectangle">Rectangle</string>
+    <string name="video_markup_ellipse">Ellipse</string>
+    <string name="video_markup_text">Text</string>
+    <string name="video_markup_redact">Redact</string>
+    <string name="video_markup_delete">Delete the selected annotation</string>
+    <string name="video_markup_limit_scope">Too many annotations on this part</string>
+    <string name="video_markup_limit_document">Too many annotations in this video</string>
+</resources>

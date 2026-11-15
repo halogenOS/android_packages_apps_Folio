@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="video_editor_cut">Cut</string>
+    <string name="video_save_tools_restricted">Available after saving finishes</string>
+    <string name="video_editor_effects_unavailable">Effects are unavailable on this device right now</string>
+    <string name="video_editor_effects_graphics_check_failed">The graphics check failed, so effects cannot be saved.
+        Open the save sheet again to repeat the check.</string>
+    <string name="video_editor_effects_hdr">This device cannot sample HDR frames for effects</string>
+    <string name="video_editor_effects_layout">Effects need SDR 8-bit 4:2:0 video</string>
+    <string name="video_editor_effects_odd_sides">Effects need a video with even frame dimensions</string>
+    <string name="video_editor_effects_too_large">This video is too large for effects on this device</string>
+</resources>

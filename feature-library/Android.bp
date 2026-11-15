@@ -1,0 +1,16 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+android_library {
+    name: "folio-feature-library",
+    defaults: ["folio-compose-defaults"],
+    srcs: ["src/main/kotlin/**/*.kt"],
+    resource_dirs: ["src/main/res"],
+    kotlin_plugins: ["kotlin-serialize-compiler-plugin"],
+    static_libs: [
+        "folio-ui",
+        "folio-store",
+        "androidx.activity_activity-compose",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+    ],
+}

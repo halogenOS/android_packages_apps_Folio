@@ -1,0 +1,18 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+android_library {
+    name: "folio-media",
+    defaults: ["folio-defaults"],
+    srcs: ["src/main/kotlin/**/*.kt"],
+    static_libs: [
+        "folio-core",
+        "folio-dsp",
+        "folio-edit",
+        "folio-gpu",
+        "folio-logging",
+        "folio-media-model",
+        "kotlinx_coroutines",
+    ],
+    associates: ["folio-media-model"],
+}

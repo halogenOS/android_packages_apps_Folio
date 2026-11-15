@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="more">More options</string>
+    <string name="previous">View previous file</string>
+    <string name="next">View next file</string>
+    <string name="edit">Edit</string>
+    <string name="zoom_in">Zoom in</string>
+    <string name="zoom_out">Zoom out</string>
+    <string name="view_motion">Play motion</string>
+    <string name="view_still">View still photo</string>
+    <string name="motion_failed">The motion clip could not be played.</string>
+    <string name="open_with">Open with another app</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="skip_back">Skip back</string>
+    <string name="skip_forward">Skip forward</string>
+    <string name="playback_position">Playback position</string>
+    <string name="show_controls">Show video controls</string>
+    <string name="hide_controls">Hide video controls</string>
+    <string name="video_failed">This video could not be played.</string>
+    <string name="video_unsupported">This video format cannot be played here.</string>
+    <string name="video_player_unresponsive">The video player stopped responding.</string>
+    <string name="video_audio_busy">Another app is using the audio, so the video stays paused.</string>
+    <string name="position_not_saved">The playback position could not be remembered.</string>
+    <string name="frame_failed">This frame could not be shown. Step to it again or play the video.</string>
+    <string name="file_missing">This file is no longer on the device.</string>
+    <string name="file_denied">Access to this file was withdrawn.</string>
+    <string name="file_unsupported">This file type cannot be shown here.</string>
+    <string name="file_unreadable">This file could not be read.</string>
+    <string name="wallpaper">Set as wallpaper</string>
+    <string name="wallpaper_home">Set home screen wallpaper</string>
+    <string name="wallpaper_lock">Set lock screen wallpaper</string>
+    <string name="wallpaper_both">Set home and lock screen wallpapers</string>
+    <string name="wallpaper_crop">Crop before setting wallpaper</string>
+    <string name="wallpaper_done">The wallpaper was set.</string>
+    <string name="wallpaper_failed">The wallpaper could not be set.</string>
+</resources>

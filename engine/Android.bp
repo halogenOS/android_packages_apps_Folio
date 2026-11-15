@@ -1,0 +1,30 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+genrule {
+    name: "folio-engine-manifest",
+    defaults: ["folio-manifest-defaults"],
+}
+
+android_library {
+    name: "folio-engine",
+    defaults: ["folio-defaults"],
+    manifest: ":folio-engine-manifest",
+    kotlin_plugins: ["kotlin-serialize-compiler-plugin"],
+    srcs: ["src/main/kotlin/**/*.kt"],
+    static_libs: [
+        "folio-core",
+        "folio-dsp",
+        "folio-edit",
+        "folio-engine-model",
+        "folio-gpu",
+        "folio-inspection",
+        "folio-logging",
+        "folio-media",
+        "folio-store",
+        "androidx.exifinterface_exifinterface",
+        "kotlinx_coroutines",
+        "kotlinx_serialization_json",
+    ],
+    associates: ["folio-engine-model"],
+}

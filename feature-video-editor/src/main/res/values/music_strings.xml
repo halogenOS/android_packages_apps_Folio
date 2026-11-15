@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="video_music_added">Added</string>
+    <string name="video_music_add">Add audio</string>
+    <string name="video_music_replace">Replace</string>
+    <string name="video_music_replace_title">Replace the added audio?</string>
+    <string name="video_music_replace_original">Replace audio</string>
+    <string name="video_music_remove">Remove</string>
+    <string name="video_music_loop">Loop</string>
+    <string name="video_music_ducking">Ducking strength</string>
+    <string name="video_music_format_refused">This audio format cannot be used</string>
+    <string name="video_music_unavailable">Audio file unavailable</string>
+    <string name="video_music_changed">Audio file changed</string>
+    <string name="video_music_grant_restart">Pick this file again after the app restarts</string>
+    <string name="video_music_grant_missing">Pick this audio file again</string>
+    <string name="video_music_waveform">Added audio waveform</string>
+</resources>

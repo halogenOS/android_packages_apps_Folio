@@ -1,0 +1,19 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+genrule {
+    name: "folio-editor-test-client-manifest",
+    defaults: ["folio-manifest-defaults"],
+}
+
+android_test_helper_app {
+    name: "FolioEditorTestClient",
+    defaults: ["folio-defaults"],
+    manifest: ":folio-editor-test-client-manifest",
+    srcs: ["src/main/kotlin/**/*.kt"],
+    resource_dirs: ["src/main/res"],
+    static_libs: [
+        "folio-editor-test-contract",
+        "kotlinx_coroutines",
+    ],
+}

@@ -1,0 +1,30 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+android_library {
+    name: "folio-feature-video-editor",
+    defaults: ["folio-compose-defaults"],
+    manifest: "AndroidManifest.xml",
+    srcs: ["src/main/kotlin/**/*.kt"],
+    resource_dirs: ["src/main/res"],
+    static_libs: [
+        "folio-ui",
+        "folio-engine",
+        "folio-store",
+        "folio-logging",
+        "androidx.activity_activity-compose",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.lifecycle_lifecycle-viewmodel-savedstate",
+    ],
+}
+
+android_robolectric_test {
+    name: "folio-feature-video-editor-tests",
+    srcs: ["src/test/kotlin/**/*.kt"],
+    static_libs: [
+        "folio-feature-video-editor",
+        "junit",
+    ],
+    associates: ["folio-feature-video-editor"],
+    instrumentation_for: "Folio",
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="video_result_title">Result</string>
+    <string name="video_result_original_duration">Original duration</string>
+    <string name="video_result_removed_duration">Time removed</string>
+    <string name="video_result_hint">The kept sections play together in their original order.</string>
+    <string name="video_result_original_safe">Your original video stays as it is when you save a copy.</string>
+    <string name="video_result_position">Playback position</string>
+    <string name="video_result_position_label">Position</string>
+    <string name="video_result_length">Length</string>
+    <string name="video_result_back_to_editing">Back to editing</string>
+</resources>

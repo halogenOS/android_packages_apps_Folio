@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="video_editor_open_unreadable">This video could not be read. The file may be damaged.</string>
+    <string name="video_editor_open_not_a_video">This file has no video the editor can change.</string>
+    <string name="video_editor_open_protected">This video is protected and cannot be edited.</string>
+    <string name="video_editor_open_no_decoder">This device cannot play this video for editing.</string>
+    <string name="video_editor_discard_title">Discard your edits?</string>
+    <string name="video_editor_discard_body">Your original video stays unchanged.</string>
+    <string name="video_editor_discard">Discard edits</string>
+    <string name="video_editor_keep_editing">Keep editing</string>
+</resources>

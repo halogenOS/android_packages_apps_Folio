@@ -1,0 +1,10 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+java_library {
+    name: "folio-dsp-model",
+    defaults: ["folio-defaults"],
+    host_supported: true,
+    sdk_version: "core_current",
+    srcs: ["src/main/kotlin/**/*.kt"],
+}

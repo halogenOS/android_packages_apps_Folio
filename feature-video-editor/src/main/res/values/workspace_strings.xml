@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="video_editor_switch_on">On</string>
+    <string name="video_editor_switch_off">Off</string>
+    <string name="video_editor_tab_edited">Edited</string>
+    <string name="video_editor_more">More options</string>
+    <string name="video_editor_save_copy">Save a copy</string>
+    <string name="video_editor_saving">Saving</string>
+    <string name="video_editor_undo">Undo</string>
+    <string name="video_editor_redo">Redo</string>
+    <string name="video_editor_play">Play</string>
+    <string name="video_editor_pause">Pause</string>
+    <string name="video_editor_review">Review</string>
+    <string name="video_editor_review_description">Review result</string>
+    <string name="video_editor_loading">Loading video</string>
+    <string name="video_editor_preview_failed">The video in this file could not be played.</string>
+    <string name="video_editor_frame_failed">The requested video frame could not be shown.</string>
+    <string name="video_editor_window_too_small">Make the window larger to keep editing</string>
+    <string name="video_editor_slow_playback">Slow playback at %1$s× speed</string>
+    <string name="video_editor_banner_draft_write_failed">Your draft could not be kept. Edits may
+        be lost if the app restarts.</string>
+    <string name="video_editor_banner_restore_failed">Earlier edits could not be restored</string>
+    <string name="video_editor_banner_restore_partial">Some earlier edits could not be restored</string>
+    <string name="video_editor_scope_whole">Whole video</string>
+    <string name="video_editor_scope_part">Part %1$,d</string>
+    <string name="video_editor_done">Done</string>
+    <string name="video_editor_tool_controls">Show tool controls</string>
+    <string name="video_editor_tool_controls_title">Tool controls</string>
+    <string name="video_editor_sections">Sections</string>
+    <string name="video_editor_section">Section %1$,d</string>
+    <string name="video_editor_section_span">%1$s–%2$s</string>
+    <string name="video_editor_section_kept">Kept</string>
+    <string name="video_editor_section_removed">Removed</string>
+    <string name="video_editor_exact_times">Adjust exact times</string>
+    <string name="video_editor_trim_start">Start</string>
+    <string name="video_editor_trim_end">End</string>
+    <string name="video_editor_trim_unreadable">Type start and end in the same form as the times shown.</string>
+    <string name="video_editor_trim_beyond_video">Start and end must lie within the original video.</string>
+    <string name="video_editor_trim_end_before_start">The end must come after the start.</string>
+    <string name="video_editor_trim_nothing_left">These times keep no footage. Include some kept footage.</string>
+    <string name="video_editor_type_time">Type time</string>
+    <string name="video_editor_time_in_seconds">Time in seconds</string>
+    <string name="video_editor_show_time">Show this frame</string>
+    <string name="video_editor_time_refused">Enter a time in seconds below the original duration.</string>
+</resources>

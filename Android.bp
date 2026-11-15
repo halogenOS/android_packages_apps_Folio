@@ -1,0 +1,52 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+package {
+    default_applicable_licenses: ["folio-license"],
+}
+
+license {
+    name: "folio-license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["LICENSE"],
+}
+
+java_defaults {
+    name: "folio-defaults",
+    visibility: ["//packages/apps/Folio:__subpackages__"],
+    sdk_version: "current",
+    min_sdk_version: "35",
+    kotlincflags: [
+        "-Werror",
+        "-Xconsistent-data-class-copy-visibility",
+    ],
+}
+
+java_defaults {
+    name: "folio-compose-defaults",
+    visibility: ["//packages/apps/Folio:__subpackages__"],
+    defaults: ["folio-defaults"],
+    static_libs: ["androidx.compose.runtime_runtime"],
+}
+
+genrule_defaults {
+    name: "folio-manifest-defaults",
+    visibility: ["//visibility:private"],
+    tools: ["manifest-merger"],
+    srcs: [
+        "AndroidManifest.xml",
+        "src/main/AndroidManifest.xml",
+    ],
+    out: ["merged/AndroidManifest.xml"],
+    cmd: "$(location manifest-merger) --main $(location AndroidManifest.xml) " +
+        "--overlays $(location src/main/AndroidManifest.xml) --out $(out)",
+}
+
+genrule {
+    name: "folio-license-asset",
+    visibility: [":__subpackages__"],
+    srcs: ["LICENSE"],
+    out: ["licenses/folio"],
+    cmd: "cp $(in) $(out)",
+}

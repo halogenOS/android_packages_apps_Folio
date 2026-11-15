@@ -1,0 +1,10 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+prebuilt_etc {
+    name: "folio-default-permissions",
+    product_specific: true,
+    sub_dir: "default-permissions",
+    src: "default-permissions.xml",
+    filename: "org.halogenos.apps.folio.xml",
+}

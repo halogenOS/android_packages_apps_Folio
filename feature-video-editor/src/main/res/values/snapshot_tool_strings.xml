@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="video_editor_save_frame">Save frame as photo</string>
+    <string name="video_editor_saving_photo">Saving photo</string>
+    <string name="video_editor_pause_for_photo">Pause on a frame first</string>
+</resources>

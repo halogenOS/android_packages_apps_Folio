@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="editor_exposure">Exposure</string>
+    <string name="editor_brilliance">Brilliance</string>
+    <string name="editor_highlights">Highlights</string>
+    <string name="editor_shadows">Shadows</string>
+    <string name="editor_contrast">Contrast</string>
+    <string name="editor_brightness">Brightness</string>
+    <string name="editor_black_point">Black point</string>
+    <string name="editor_saturation">Saturation</string>
+    <string name="editor_vibrance">Vibrance</string>
+    <string name="editor_warmth">Warmth</string>
+    <string name="editor_tint">Tint</string>
+    <string name="editor_sharpness">Sharpness</string>
+    <string name="editor_definition">Definition</string>
+    <string name="editor_noise_reduction">Noise reduction</string>
+    <string name="editor_vignette">Vignette</string>
+    <string name="editor_filter_original">Original</string>
+    <string name="editor_filter_vivid">Vivid</string>
+    <string name="editor_filter_warm">Warm</string>
+    <string name="editor_filter_cool">Cool</string>
+    <string name="editor_filter_monochrome">Monochrome</string>
+    <string name="editor_filter_faded">Faded</string>
+    <string name="editor_straighten">Straighten</string>
+    <string name="editor_perspective_vertical">Vertical perspective</string>
+    <string name="editor_perspective_horizontal">Horizontal perspective</string>
+    <string name="editor_aspect_freeform">Freeform</string>
+    <string name="editor_aspect_original">Original aspect ratio</string>
+    <string name="editor_aspect_square">Square</string>
+    <string name="editor_aspect_portrait">Portrait</string>
+    <string name="editor_aspect_landscape">Landscape</string>
+    <string name="editor_aspect_widescreen">Widescreen</string>
+    <string name="markup_text">Text</string>
+    <string name="markup_text_hint">Annotation text</string>
+    <string name="markup_stroke_width">Stroke width</string>
+    <string name="markup_opacity">Opacity</string>
+</resources>

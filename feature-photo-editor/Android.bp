@@ -1,0 +1,22 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+android_library {
+    name: "folio-feature-photo-editor",
+    defaults: ["folio-compose-defaults"],
+    manifest: "AndroidManifest.xml",
+    srcs: ["src/main/kotlin/**/*.kt"],
+    resource_dirs: ["src/main/res"],
+    kotlin_plugins: ["kotlin-serialize-compiler-plugin"],
+    static_libs: [
+        "folio-ui",
+        "folio-store",
+        "folio-dsp",
+        "folio-logging",
+        "androidx.activity_activity-compose",
+        "androidx.exifinterface_exifinterface",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.lifecycle_lifecycle-viewmodel-savedstate",
+        "kotlinx_serialization_json",
+    ],
+}

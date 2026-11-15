@@ -1,0 +1,10 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+java_library {
+    name: "folio-editor-test-contract",
+    defaults: ["folio-defaults"],
+    srcs: ["src/main/kotlin/**/*.kt"],
+    kotlin_plugins: ["kotlin-serialize-compiler-plugin"],
+    static_libs: ["kotlinx_serialization_json"],
+}

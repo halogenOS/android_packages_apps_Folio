@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="back">Go back</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="information">Information</string>
+    <string name="share">Share</string>
+    <string name="favorite">Add to Favorites</string>
+    <string name="unfavorite">Remove from Favorites</string>
+    <string name="move_trash">Move to Trash</string>
+    <string name="restore">Restore</string>
+    <string name="delete_permanently">Delete permanently</string>
+    <string name="grant_access">Grant access</string>
+    <string name="grant_settings">Open access settings</string>
+    <string name="undo">Undo</string>
+    <string name="retry">Try again</string>
+    <string name="apply">Apply</string>
+    <string name="show_original">Show original</string>
+    <string name="color">Color</string>
+    <string name="color_black">Black</string>
+    <string name="color_white">White</string>
+    <string name="color_red">Red</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_green">Green</string>
+    <string name="color_blue">Blue</string>
+    <string name="custom_color">Custom color</string>
+    <string name="previous_frame">View previous frame</string>
+    <string name="next_frame">View next frame</string>
+    <string name="hold_backward">Hold to play backward at %1$sx speed</string>
+    <string name="hold_forward">Hold to play forward at %1$sx speed</string>
+    <string name="hold_speed">%1$s×</string>
+</resources>

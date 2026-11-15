@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+[versions]
+min-sdk = "35"
+compile-sdk = "37"
+build-tools = "36.0.0"
+ndk = "30.0.16248370"
+android-plugin = "9.5.1"
+android-tools = "32.5.1"
+kotlin-plugin = "2.4.21"
+kotlin-stdlib = "2.2.0"
+kotlinx-coroutines = { strictly = "1.10.1" }
+kotlinx-serialization = { strictly = "1.8.1" }
+junit = "4.13.2"
+
+[libraries]
+android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "android-plugin" }
+sdk-common = { module = "com.android.tools:sdk-common", version.ref = "android-tools" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin-plugin" }
+activity-compose = { module = "androidx.activity:activity-compose" }
+compose-runtime = { module = "androidx.compose.runtime:runtime-android" }
+compose-ui = { module = "androidx.compose.ui:ui-android" }
+compose-foundation = { module = "androidx.compose.foundation:foundation-android" }
+material3 = { module = "androidx.compose.material3:material3-android" }
+exifinterface = { module = "androidx.exifinterface:exifinterface" }
+lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose-android" }
+lifecycle-viewmodel-savedstate = { module = "androidx.lifecycle:lifecycle-viewmodel-savedstate-android" }
+compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4-android" }
+compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+uiautomator = { module = "androidx.test.uiautomator:uiautomator" }
+test-core = { module = "androidx.test:core" }
+junit = { module = "junit:junit", version.ref = "junit" }
+test-runner = { module = "androidx.test:runner" }
+test-junit = { module = "androidx.test.ext:junit" }
+
+[libraries.kotlinx-coroutines-core]
+module = "org.jetbrains.kotlinx:kotlinx-coroutines-core"
+version.ref = "kotlinx-coroutines"
+
+[libraries.kotlinx-serialization-core]
+module = "org.jetbrains.kotlinx:kotlinx-serialization-core"
+version.ref = "kotlinx-serialization"
+
+[libraries.kotlinx-serialization-json]
+module = "org.jetbrains.kotlinx:kotlinx-serialization-json"
+version.ref = "kotlinx-serialization"
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "android-plugin" }
+android-library = { id = "com.android.library", version.ref = "android-plugin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin-plugin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin-plugin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin-plugin" }

@@ -1,0 +1,33 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+java_defaults {
+    name: "folio-core-defaults",
+    defaults: ["folio-defaults"],
+    kotlin_plugins: ["kotlin-serialize-compiler-plugin"],
+    static_libs: [
+        "kotlinx_coroutines",
+        "kotlinx_serialization_core",
+    ],
+}
+
+java_library {
+    name: "folio-core",
+    defaults: ["folio-core-defaults"],
+    host_supported: true,
+    sdk_version: "core_current",
+    srcs: ["src/main/kotlin/**/*.kt"],
+}
+
+java_test_host {
+    name: "folio-core-tests",
+    defaults: ["folio-core-defaults"],
+    srcs: ["src/test/kotlin/**/*.kt"],
+    static_libs: [
+        "folio-core",
+        "junit",
+    ],
+    test_options: {
+        unit_test: true,
+    },
+}

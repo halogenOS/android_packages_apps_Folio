@@ -1,0 +1,16 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+android_library {
+    name: "folio-gpu",
+    defaults: ["folio-defaults"],
+    srcs: ["src/main/kotlin/**/*.kt"],
+    asset_dirs: ["src/main/assets"],
+    static_libs: [
+        "folio-edit",
+        "folio-gpu-model",
+        "folio-logging",
+        "kotlinx_coroutines",
+    ],
+    associates: ["folio-gpu-model"],
+}

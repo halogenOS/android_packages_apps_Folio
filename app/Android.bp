@@ -1,0 +1,40 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+genrule {
+    name: "folio-app-manifest",
+    defaults: ["folio-manifest-defaults"],
+}
+
+android_app {
+    name: "Folio",
+    defaults: ["folio-compose-defaults"],
+    product_specific: true,
+    overrides: ["Gallery2"],
+    manifest: ":folio-app-manifest",
+    srcs: ["src/main/kotlin/**/*.kt"],
+    resource_dirs: ["src/main/res"],
+    assets: [":folio-license-asset"],
+    static_libs: [
+        "folio-feature-library",
+        "folio-feature-viewer",
+        "folio-feature-photo-editor",
+        "folio-feature-video-editor",
+        "folio-dsp",
+        "folio-engine",
+        "folio-logging",
+        "androidx.activity_activity-compose",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.lifecycle_lifecycle-viewmodel-savedstate",
+    ],
+    jni_libs: ["libfolio_native"],
+    use_embedded_native_libs: true,
+    required: [
+        "folio-default-permissions",
+        "folio-screenshot-editor-overlay",
+    ],
+    optimize: {
+        enabled: true,
+        shrink_resources: true,
+    },
+}

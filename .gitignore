@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: Apache-2.0
+.gradle/
+.kotlin/
+/build/
+/*/build/
+target/
+local.properties
+/result*
+TODO.md

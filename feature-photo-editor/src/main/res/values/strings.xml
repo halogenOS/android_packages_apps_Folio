@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="editor_adjust">Adjust</string>
+    <string name="editor_filters">Filters</string>
+    <string name="editor_crop">Crop</string>
+    <string name="editor_markup">Markup</string>
+    <string name="editor_adjustments">Adjustments</string>
+    <string name="editor_auto">Adjust automatically</string>
+    <string name="editor_reset_adjustment">Reset this adjustment</string>
+    <string name="editor_filter_strength">Filter strength</string>
+    <string name="editor_crop_adjustments">Straighten and perspective</string>
+    <string name="editor_rotate">Rotate</string>
+    <string name="editor_flip_horizontal">Flip horizontally</string>
+    <string name="editor_flip_vertical">Flip vertically</string>
+    <string name="editor_choose_aspect">Choose an aspect ratio</string>
+    <string name="editor_done">Return to editing</string>
+    <string name="editor_markup_tools">Drawing tools</string>
+    <string name="editor_pen">Pen</string>
+    <string name="editor_pencil">Pencil</string>
+    <string name="editor_highlighter">Highlighter</string>
+    <string name="editor_eraser">Eraser</string>
+    <string name="editor_select">Select and move</string>
+    <string name="editor_line">Line</string>
+    <string name="editor_arrow">Arrow</string>
+    <string name="editor_rectangle">Rectangle</string>
+    <string name="editor_ellipse">Oval</string>
+    <string name="editor_text">Text</string>
+    <string name="editor_redact">Redact</string>
+    <string name="editor_markup_settings">Change drawing settings</string>
+    <string name="editor_delete_annotation">Delete the selected annotation</string>
+    <string name="editor_undo">Undo</string>
+    <string name="editor_redo">Redo</string>
+    <string name="editor_more">More editing options</string>
+    <string name="editor_reset">Reset all edits</string>
+    <string name="editor_copy">Copy adjustments and filter</string>
+    <string name="editor_paste">Paste adjustments and filter</string>
+    <string name="editor_save">Save</string>
+    <string name="editor_save_copy">Save a copy</string>
+    <string name="editor_save_output">Save to the destination requested by the other app</string>
+    <string name="editor_saving">Saving your edits as a new copy.</string>
+    <string name="editor_saving_output">Saving your edited photo to the destination requested by the other app.</string>
+    <string name="editor_save_unreadable_source">The original photo could not be read again. The failure was recorded,
+        so try saving once more.</string>
+    <string name="editor_save_unsupported_output">The other app asked for a file type the editor cannot write. Save a
+        copy from the gallery instead.</string>
+    <string name="editor_save_output_is_source">The other app asked to overwrite the original photo. Save a copy from
+        the gallery instead.</string>
+    <string name="editor_save_too_large">This photo needs more memory to save than is free. Close other apps and try
+        again.</string>
+    <string name="editor_save_copy_not_written">The copy could not be added to your library. The failure was recorded,
+        so try saving once more.</string>
+    <string name="editor_save_output_not_written">The edited photo could not be written where the other app asked. The
+        failure was recorded, so try saving once more.</string>
+    <string name="editor_copy_failed">The adjustments could not be copied.</string>
+    <string name="editor_clipboard_unreadable">The adjustments copied earlier could not be read.</string>
+    <string name="editor_draft_failed">Your edits could not be kept as a draft.</string>
+    <string name="editor_draft_unreadable">Your earlier edits to this photo could not be read.</string>
+    <string name="editor_discard_title">Discard your edits?</string>
+    <string name="editor_discard">Discard edits</string>
+    <string name="editor_keep_editing">Keep editing</string>
+    <string name="editor_rendering">Updating the preview</string>
+    <string name="editor_open_not_a_request">The other app did not name a photo to edit. Open the photo from that app
+        again.</string>
+    <string name="editor_open_source_not_content">The other app named the photo in a way the editor cannot open. Share
+        the photo from that app instead.</string>
+    <string name="editor_open_invalid_output">The other app named a place to save the edit that the editor cannot write
+        to. Edit the photo from the gallery instead.</string>
+    <string name="editor_open_no_access">The editor was not given access to this photo. Open the photo from that app
+        again.</string>
+    <string name="editor_open_missing">This photo no longer exists. It may have been moved or deleted.</string>
+    <string name="editor_open_not_a_photo">This file is not a photo the editor can change.</string>
+    <string name="editor_open_unreadable">This photo could not be read. The file may be damaged.</string>
+</resources>

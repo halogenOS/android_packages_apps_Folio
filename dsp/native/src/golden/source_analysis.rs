@@ -1,0 +1,18 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+pub const GAPPED_STEREO: [u32; 44] = [
+    0xffff_8041, 0x0000_7f46, 0xffff_801e, 0x0000_7f74, 0xffff_8020, 0x0000_7e99, 0xffff_80e9, 0x0000_7f47,
+    0xffff_801a, 0x0000_7f5a, 0xffff_804e, 0x0000_7f8f, 0xffff_8230, 0x0000_7b0f, 0xffff_80d1, 0x0000_76bd,
+    0xffff_805f, 0x0000_7ffe, 0xffff_8040, 0x0000_7ffd, 0xffff_8074, 0x0000_7edb, 0xffff_8021, 0x0000_7d4e,
+    0x0000_0000, 0x0000_0000, 0x0000_0000, 0x0000_0000, 0x0000_0000, 0x0000_0000, 0x0000_0000, 0x0000_0000,
+    0x0000_0000, 0x0000_0000, 0x0000_0000, 0x0000_0000, 0xffff_8006, 0x0000_7fd1, 0xffff_80dc, 0x0000_7fd6,
+    0xffff_800d, 0x0000_78d4, 0xffff_8369, 0x0000_7fee,
+];
+
+pub const RMS_GAPPED_WITH_DURATION: [u64; 8] = [
+    0x3fd3_72ad_1394_7ae1, 0x3fd4_b37d_eb1e_b852, 0x3fd0_5437_3a40_0000, 0x0000_0000_0000_0000, 0x3fd7_46ac_a059_999a,
+    0x0000_0000_0000_0000, 0x0000_0000_0000_0000, 0x0000_0000_0000_0000,
+];
+
+pub const RMS_STEREO: [u64; 3] = [0x3fd5_ce34_0ab2_2222, 0x3fd5_359c_dd67_17e5, 0x3fd5_7337_2958_51ec];

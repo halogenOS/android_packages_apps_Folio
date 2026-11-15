@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="video_silence_action">Remove silent parts</string>
+    <string name="video_silence_title">Remove silent parts</string>
+    <string name="video_silence_apply">Remove</string>
+    <string name="video_silence_searching">Looking for silent parts</string>
+    <string name="video_silence_failed">The sound of this video could not be read</string>
+    <plurals name="video_silence_found">
+        <item quantity="one">%1$d silent part found</item>
+        <item quantity="other">%1$d silent parts found</item>
+    </plurals>
+    <string name="video_silence_none">No part stays below the threshold for long enough</string>
+    <string name="video_silence_all_silent">Every kept part is silent</string>
+    <string name="video_silence_cuts_refused">These parts cannot be removed from the cuts as they are</string>
+    <string name="video_silence_no_frame_left">Removing these parts would leave no frame</string>
+    <string name="video_silence_threshold">Threshold in decibels</string>
+    <string name="video_silence_minimum_length">Shortest silent part in seconds</string>
+</resources>

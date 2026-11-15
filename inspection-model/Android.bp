@@ -1,0 +1,28 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+java_library {
+    name: "folio-inspection-model",
+    defaults: ["folio-defaults"],
+    host_supported: true,
+    sdk_version: "core_current",
+    srcs: ["src/main/kotlin/**/*.kt"],
+    static_libs: [
+        "folio-core",
+        "kotlinx_coroutines",
+    ],
+}
+
+java_test_host {
+    name: "folio-inspection-model-tests",
+    defaults: ["folio-defaults"],
+    srcs: ["src/test/kotlin/**/*.kt"],
+    static_libs: [
+        "folio-inspection-model",
+        "junit",
+    ],
+    associates: ["folio-inspection-model"],
+    test_options: {
+        unit_test: true,
+    },
+}

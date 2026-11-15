@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="video_color_tab">Adjust</string>
+    <string name="video_color_auto">Adjust automatically</string>
+    <string name="video_color_auto_frame_unreadable">Pause on a frame and try again</string>
+    <string name="video_color_auto_nothing_measurable">This frame has nothing to measure. Try another frame</string>
+    <string name="video_color_reset">Reset this adjustment</string>
+    <string name="video_color_copy">Copy adjustments and filter</string>
+    <string name="video_color_paste">Paste adjustments and filter</string>
+    <string name="video_color_paste_empty">Copy adjustments from a photo or video first</string>
+    <string name="video_color_paste_unreadable">The copied adjustments could not be read</string>
+</resources>

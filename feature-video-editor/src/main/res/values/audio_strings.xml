@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="video_audio_tab">Audio</string>
+    <string name="video_audio_original">Original</string>
+    <string name="video_audio_volume">Volume</string>
+    <string name="video_audio_mute">Mute</string>
+    <string name="video_audio_fade_in">Fade in</string>
+    <string name="video_audio_fade_out">Fade out</string>
+    <string name="video_audio_smooth_joins">Smooth joins</string>
+    <string name="video_audio_normalize">Normalize</string>
+    <string name="video_audio_remove">Remove audio</string>
+    <string name="video_audio_restore">Restore audio</string>
+    <string name="video_audio_removed">Audio removed</string>
+    <string name="video_audio_included">Original audio included</string>
+    <string name="video_audio_several_tracks">This video has several audio tracks</string>
+    <string name="video_audio_no_track">This video does not contain an audio track</string>
+    <string name="video_audio_preview_unavailable">Audio edits cannot be previewed on this device</string>
+    <string name="video_audio_no_result">The result does not contain audio</string>
+    <string name="video_audio_save_only">Save audio only</string>
+    <string name="video_audio_waveform_loading">Loading waveform</string>
+    <string name="video_audio_waveform_original">Original audio waveform</string>
+    <string name="video_audio_waveform_failed">Waveform unavailable</string>
+    <string name="video_audio_lane_muted">Muted</string>
+    <string name="video_audio_lane_faded">Faded</string>
+    <string name="video_audio_lane_ducked">Ducked</string>
+</resources>

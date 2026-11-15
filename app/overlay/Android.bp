@@ -1,0 +1,7 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+runtime_resource_overlay {
+    name: "folio-screenshot-editor-overlay",
+    product_specific: true,
+}

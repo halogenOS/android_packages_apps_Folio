@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="export_title_saving_video">Saving video</string>
+    <string name="export_title_not_saved_video">Video not saved</string>
+    <string name="export_title_saving_audio">Saving audio</string>
+    <string name="export_title_not_saved_audio">Audio not saved</string>
+    <string name="export_title_saved_video">Video saved</string>
+    <string name="export_title_saved_audio">Audio saved</string>
+    <string name="export_title_saving_frame">Saving frame</string>
+    <string name="export_title_saved_frame">Frame saved</string>
+    <string name="export_title_not_saved_frame">Frame not saved</string>
+    <string name="export_stage_preparing">Preparing</string>
+    <string name="export_stage_analysis">Measuring loudness</string>
+    <string name="export_stage_video">Processing video</string>
+    <string name="export_stage_audio">Processing audio</string>
+    <string name="export_stage_finishing">Finishing</string>
+    <string name="export_stage_checking">Checking</string>
+    <string name="export_stage_saving">Saving</string>
+    <string name="export_stage_restarting">Trying another way</string>
+    <string name="export_stop">Stop</string>
+    <string name="export_failed_storage">The copy could not be written. Check your storage and try again. Your
+        original video is unchanged.</string>
+    <string name="export_failed_storage_shortage">This copy needs %1$s of free storage. Free up space and try
+        again. Your original video is unchanged.</string>
+    <string name="export_failed_encoder">The copy could not be finished. Try again. Your original video is
+        unchanged.</string>
+    <string name="export_failed_graphics">This device could not render the effects. Go back to editing to
+        change them. Your original video is unchanged.</string>
+    <string name="export_failed_source_changed">The original video could not be read. Go back to editing to
+        keep your edits. Your original video is unchanged.</string>
+    <string name="export_failed_unsupported">This video has content that cannot be saved, such as encrypted
+        samples or extra tracks. Your original video is unchanged.</string>
+    <string name="export_failed_interrupted">Saving stopped when the app closed. Try again with the same edits.
+        Your original video is unchanged.</string>
+    <string name="export_failed_time_limit">Saving stopped at the time limit for media processing. Try again
+        with the same edits. Your original video is unchanged.</string>
+    <string name="export_failed_added_audio">The added music could not be read. Go back to editing to choose it
+        again. Your original video is unchanged.</string>
+    <string name="export_failed_defect">Saving failed because of a fault in the app, and the details were written to
+        the device log. Go back to editing to keep your edits. Your original video is unchanged.</string>
+    <string name="video_export_stage_stopping">Stopping</string>
+    <plurals name="video_export_seconds_left">
+        <item quantity="one">About %1$d second left</item>
+        <item quantity="other">About %1$d seconds left</item>
+    </plurals>
+    <plurals name="video_export_minutes_left">
+        <item quantity="one">About %1$d minute left</item>
+        <item quantity="other">About %1$d minutes left</item>
+    </plurals>
+    <string name="video_export_time_slow">Taking longer than expected</string>
+    <string name="video_export_hot">Processing is slower while your device is hot.</string>
+    <string name="video_export_stop_title">Stop saving?</string>
+    <string name="video_export_stop_body">Stopping removes the incomplete video and returns you to editing. Your
+        edits and your original video stay as they are.</string>
+    <string name="video_export_stop_audio_body">Stopping removes the incomplete audio and returns you to editing.
+        Your edits and your original video stay as they are.</string>
+    <string name="video_export_stop_keep">Keep saving</string>
+    <string name="video_export_stop_background">Keep saving in the background</string>
+</resources>

@@ -1,0 +1,9 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+package org.halogenos.apps.folio.media.decode
+
+enum class ProbeOutput {
+    PLANE,
+    SURFACE,
+}

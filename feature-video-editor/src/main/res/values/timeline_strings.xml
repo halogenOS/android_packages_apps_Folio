@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="video_timeline_ruler">Time ruler</string>
+    <plurals name="video_timeline_visible_window">
+        <item quantity="one">%1$,d percent of the original video visible</item>
+        <item quantity="other">%1$,d percent of the original video visible</item>
+    </plurals>
+    <string name="video_timeline_playhead">Playhead</string>
+    <string name="video_timeline_playhead_settling">%1$s, finding exact frame</string>
+    <string name="video_timeline_type_time">Type time</string>
+    <string name="video_timeline_trim_start">Start time</string>
+    <string name="video_timeline_trim_end">End time</string>
+    <string name="video_timeline_frame_earlier">Move one frame earlier</string>
+    <string name="video_timeline_frame_later">Move one frame later</string>
+    <string name="video_timeline_exact_times">Adjust exact times</string>
+    <string name="video_timeline_section">Section %1$,d</string>
+    <string name="video_timeline_kept">Kept</string>
+    <string name="video_timeline_removed">Removed</string>
+    <string name="video_timeline_part_badge">Part has its own settings</string>
+    <string name="video_timeline_removed_span">−%1$s s</string>
+    <string name="video_cut_here">Cut here</string>
+    <string name="video_cut_label_queued">Cutting</string>
+    <string name="video_cut_label_loading">Loading</string>
+    <string name="video_cut_label_failed">Cannot play</string>
+    <string name="video_cut_label_too_many">Cut limit</string>
+    <string name="video_cut_label_at_cut">At a cut</string>
+    <string name="video_cut_label_at_end">At an end</string>
+    <string name="video_cut_label_removed">In removed part</string>
+    <string name="video_cut_label_outside">Outside video</string>
+    <string name="video_cut_queued">Cutting at the shown frame. Move the playhead to cancel.</string>
+    <string name="video_cut_loading">Loading video</string>
+    <string name="video_cut_video_failed">The video in this file cannot be played.</string>
+    <string name="video_cut_frame_failed">The requested video frame cannot be shown.</string>
+    <string name="video_editor_cut_too_many">This video has the most cuts allowed. Remove or restore
+        sections to cut again.</string>
+    <string name="video_cut_at_cut">A cut is already at this frame. Move the playhead to cut elsewhere.</string>
+    <string name="video_cut_at_outer_end">This frame ends the kept footage. Move the playhead inside it.</string>
+    <string name="video_cut_in_removed">This frame is in a removed section. Move the playhead to kept footage.</string>
+    <string name="video_cut_outside">This frame is outside the kept footage. Move the playhead inside it.</string>
+    <string name="video_cut_remove">Remove</string>
+    <string name="video_cut_restore">Restore</string>
+    <string name="video_cut_remove_last">Last part</string>
+    <string name="video_cut_last_section">Your video needs at least one kept section, so this one stays.</string>
+    <string name="video_cut_done">Done</string>
+    <string name="video_cut_exact_times">Exact times</string>
+    <string name="video_cut_sections">Sections</string>
+    <string name="video_cut_selected_section">Selected section</string>
+    <string name="video_cut_section_span">%1$s–%2$s</string>
+</resources>

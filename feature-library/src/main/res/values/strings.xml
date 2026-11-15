@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="timeline">Timeline</string>
+    <string name="search">Search</string>
+    <string name="collections">Collections</string>
+    <string name="filter_all">All</string>
+    <string name="filter_photos">Photos</string>
+    <string name="filter_videos">Videos</string>
+    <string name="media_filter">Media type</string>
+    <string name="density">Thumbnail size</string>
+    <string name="density_small">Small</string>
+    <string name="density_medium">Medium</string>
+    <string name="density_large">Large</string>
+    <string name="settings">Settings</string>
+    <plurals name="selected_count">
+        <item quantity="one">%1$,d selected</item>
+        <item quantity="other">%1$,d selected</item>
+    </plurals>
+    <string name="select_all">Select all</string>
+    <string name="unknown_date">Date unknown</string>
+    <string name="timeline_position">Timeline position</string>
+    <string name="search_hint">Search filenames and folders</string>
+    <string name="choose_media">Choose photos or videos</string>
+    <string name="favorites">Favorites</string>
+    <string name="trash">Trash</string>
+    <string name="albums">Albums</string>
+    <string name="count_items">Items: %1$,d</string>
+    <string name="empty_trash">Empty Trash</string>
+    <string name="empty_title">No photos or videos</string>
+    <string name="empty_filter_title">No files of this type here</string>
+    <string name="empty_favorites_title">No favorites</string>
+    <string name="empty_trash_title">Trash is empty</string>
+    <string name="empty_picker_title">No files of the types the other app asked for</string>
+    <string name="show_all">Show all</string>
+    <string name="removed_on">Removed %1$s</string>
+    <string name="no_results">No matching files</string>
+    <string name="error_access">Access to photos and videos was withdrawn while they were loading.</string>
+    <string name="permission_title">Photo and video access</string>
+    <string name="partial_access">Showing only the photos and videos you selected</string>
+    <string name="manage_access">Manage access</string>
+    <string name="confirm_body">The files cannot be brought back afterwards.</string>
+    <string name="use_selected">Use selected files</string>
+    <string name="action_busy">Another change is still running.</string>
+    <string name="action_cancelled">Nothing was changed.</string>
+    <plurals name="action_failed">
+        <item quantity="one">%1$,d file could not be changed.</item>
+        <item quantity="other">%1$,d files could not be changed.</item>
+    </plurals>
+    <plurals name="action_favorited">
+        <item quantity="one">Added %1$,d file to Favorites</item>
+        <item quantity="other">Added %1$,d files to Favorites</item>
+    </plurals>
+    <plurals name="action_unfavorited">
+        <item quantity="one">Removed %1$,d file from Favorites</item>
+        <item quantity="other">Removed %1$,d files from Favorites</item>
+    </plurals>
+    <plurals name="action_trashed">
+        <item quantity="one">Moved %1$,d file to Trash</item>
+        <item quantity="other">Moved %1$,d files to Trash</item>
+    </plurals>
+    <plurals name="action_restored">
+        <item quantity="one">Restored %1$,d file</item>
+        <item quantity="other">Restored %1$,d files</item>
+    </plurals>
+    <plurals name="action_deleted">
+        <item quantity="one">Deleted %1$,d file</item>
+        <item quantity="other">Deleted %1$,d files</item>
+    </plurals>
+    <string name="details_loading">Reading the details stored in this file…</string>
+    <string name="details_unreadable">The details stored in this file could not be read.</string>
+    <string name="no_camera_details">This file stores no camera details.</string>
+    <string name="file_name">Filename</string>
+    <string name="folder">Folder</string>
+    <string name="file_type">File type</string>
+    <string name="file_size">File size</string>
+    <string name="dimensions">Dimensions</string>
+    <string name="dimensions_value">%1$,d × %2$,d</string>
+    <string name="captured">Date captured</string>
+    <string name="modified">Date modified</string>
+    <string name="duration">Duration</string>
+    <string name="camera">Camera</string>
+    <string name="aperture">Aperture</string>
+    <string name="aperture_value">ƒ/%1$.1f</string>
+    <string name="exposure">Exposure time</string>
+    <string name="exposure_fraction">1/%1$,d s</string>
+    <string name="exposure_seconds">%1$.1f s</string>
+    <string name="focal_length">Focal length</string>
+    <string name="focal_length_value">%1$.1f mm</string>
+    <string name="iso">ISO</string>
+    <string name="location">Location</string>
+    <string name="location_value">%1$.6f, %2$.6f</string>
+    <string name="embedded_description">Description stored in the file</string>
+    <string name="description">Your description</string>
+    <string name="save_description">Save</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="edge_navigation">Tap screen edges to change photo</string>
+    <string name="video_playback">Video playback</string>
+    <string name="remember_position">Remember playback position</string>
+    <string name="skip_controls">Show skip controls</string>
+    <string name="skip_interval">Skip interval</string>
+    <plurals name="seconds">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
+    <string name="storage_access">Photo and video access</string>
+    <string name="about">About</string>
+    <string name="version">Version</string>
+    <string name="licenses">License notices</string>
+</resources>

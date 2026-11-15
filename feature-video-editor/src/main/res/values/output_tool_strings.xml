@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="video_save_original_quality">Original quality</string>
+    <string name="video_save_smaller_file">Smaller file</string>
+    <string name="video_save_custom">Custom</string>
+    <string name="video_save_original">Original</string>
+    <string name="video_save_resolution">Resolution</string>
+    <string name="video_save_original_size">Original size</string>
+    <string name="video_save_short_side">%1$dp</string>
+    <string name="video_save_upscale">Upscale</string>
+    <string name="video_save_upscale_filter">Upscaling</string>
+    <string name="video_save_upscale_standard">Standard</string>
+    <string name="video_save_upscale_sharper">Sharper</string>
+    <string name="video_save_upscale_note">Upscaling does not add detail</string>
+    <string name="video_save_format">Format</string>
+    <string name="video_save_codec_same">Same as original</string>
+    <string name="video_save_software_only">Slow on this device</string>
+    <string name="video_save_compatibility">Some older devices and apps cannot play this</string>
+    <string name="video_save_source_codec_unavailable">The source codec cannot be used for this video</string>
+    <string name="video_save_avc_unavailable">H.264 is not available for this size on this device</string>
+    <string name="video_save_hevc_unavailable">H.265 is not available for this size on this device</string>
+    <string name="video_save_av1_unavailable">AV1 is not available for this size on this device</string>
+    <string name="video_save_size_adjusted">Adjusted to the largest size for this video</string>
+    <string name="video_save_bitrate">Bitrate</string>
+    <string name="video_save_megabits_per_second">%1$s Mbit/s</string>
+    <string name="video_save_bitrate_recommended">Recommended: %1$s</string>
+    <string name="video_save_quality_lower">Lower quality</string>
+    <string name="video_save_quality_recommended">Recommended quality</string>
+    <string name="video_save_quality_higher">Higher quality</string>
+    <string name="video_save_frame_rate">Frame rate</string>
+    <plurals name="video_save_frames_per_second">
+        <item quantity="one">%1$d fps</item>
+        <item quantity="other">%1$d fps</item>
+    </plurals>
+    <string name="video_save_audio_quality">Audio quality</string>
+    <plurals name="video_save_kilobits_per_second">
+        <item quantity="one">%1$d kbit/s</item>
+        <item quantity="other">%1$d kbit/s</item>
+    </plurals>
+</resources>
