@@ -4,15 +4,170 @@ SPDX-FileCopyrightText: The halogenOS Project
 SPDX-License-Identifier: Apache-2.0
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <group android:pivotX="54" android:pivotY="54" android:scaleX="0.88" android:scaleY="0.88">
+        <group android:translateY="3">
+            <path
+                android:fillAlpha="0.07"
+                android:fillColor="@color/launcher_tile_shadow"
+                android:pathData="@string/launcher_tiles_path" />
+        </group>
+        <group android:translateY="2">
+            <path
+                android:fillAlpha="0.1"
+                android:fillColor="@color/launcher_tile_shadow"
+                android:pathData="@string/launcher_tiles_path" />
+        </group>
+        <group android:translateY="1">
+            <path
+                android:fillAlpha="0.15"
+                android:fillColor="@color/launcher_tile_shadow"
+                android:pathData="@string/launcher_tiles_path" />
+        </group>
+        <group>
+            <clip-path android:pathData="@string/launcher_tiles_path" />
+            <group android:name="sunset">
+                <path android:pathData="M28,28 H53 V80 H28 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="linear"
+                            android:startX="29"
+                            android:startY="29"
+                            android:endX="29"
+                            android:endY="65"
+                            android:startColor="#FFFF6F91"
+                            android:endColor="#FFFFBE6E" />
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M29.92,41 A10.58,10.58 0 1 0 51.08,41 A10.58,10.58 0 1 0 29.92,41 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="radial"
+                            android:centerX="40.5"
+                            android:centerY="41"
+                            android:gradientRadius="10.58">
+                            <item android:offset="0.45" android:color="#BFFFF1B0" />
+                            <item android:offset="1" android:color="#00FFF1B0" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M35.21,41 A5.29,5.29 0 1 0 45.79,41 A5.29,5.29 0 1 0 35.21,41 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="linear"
+                            android:startX="35.21"
+                            android:startY="35.71"
+                            android:endX="45.79"
+                            android:endY="46.29"
+                            android:startColor="#FFFFF8D2"
+                            android:endColor="#FFFFC93C" />
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M38.66,80 L38.66,64 C42.8,56 47.4,54 52.46,55.5 L52.46,80 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="linear"
+                            android:startX="29"
+                            android:startY="51.5"
+                            android:endX="29"
+                            android:endY="79"
+                            android:startColor="#FFC2ABFF"
+                            android:endColor="#FF8C6DF7" />
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M28.54,80 L28.54,67 C35.9,60 42.34,57 52.46,62 L52.46,80 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="linear"
+                            android:startX="29"
+                            android:startY="56.5"
+                            android:endX="29"
+                            android:endY="79"
+                            android:startColor="#FF7558E8"
+                            android:endColor="#FF3D2A9C" />
+                    </aapt:attr>
+                </path>
+            </group>
+            <group android:name="wave">
+                <path android:pathData="M55,28 H80 V53 H55 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="linear"
+                            android:startX="56"
+                            android:startY="29"
+                            android:endX="56"
+                            android:endY="46.25"
+                            android:startColor="#FFD6F7FF"
+                            android:endColor="#FF6CCBFF" />
+                    </aapt:attr>
+                </path>
+                <path
+                    android:fillColor="#FFFFFFFF"
+                    android:pathData="@string/launcher_cloud_path" />
+                <path android:pathData="M55.54,52.46 L55.54,46.14 C61.75,40.96 68.65,40.5 79.46,45.67 L79.46,52.46 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="linear"
+                            android:startX="56"
+                            android:startY="40.5"
+                            android:endX="56"
+                            android:endY="52"
+                            android:startColor="#FF3F8FFF"
+                            android:endColor="#FF1B3DB2" />
+                    </aapt:attr>
+                </path>
+                <path
+                    android:fillAlpha="0.7"
+                    android:fillColor="#FF9FE2FF"
+                    android:pathData="@string/launcher_wave_foam_path" />
+            </group>
+            <group android:name="meadow">
+                <path android:pathData="M55,55 H80 V80 H55 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="linear"
+                            android:startX="56"
+                            android:startY="56"
+                            android:endX="56"
+                            android:endY="69.8"
+                            android:startColor="#FFFFF4C0"
+                            android:endColor="#FFC6F3DA" />
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M65.2,79.46 L65.2,68.42 C68.88,62.9 74.4,62.9 79.46,66.58 L79.46,79.46 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="linear"
+                            android:startX="56"
+                            android:startY="62.9"
+                            android:endX="56"
+                            android:endY="74.4"
+                            android:startColor="#FF2DB890"
+                            android:endColor="#FF18806C" />
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M55.54,79.46 L55.54,65.43 C60.6,66.12 69.8,73.71 79.46,75.09 L79.46,79.46 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="linear"
+                            android:startX="56"
+                            android:startY="65.2"
+                            android:endX="56"
+                            android:endY="79"
+                            android:startColor="#FF7BEAB0"
+                            android:endColor="#FF2BA866" />
+                    </aapt:attr>
+                </path>
+            </group>
+        </group>
         <path
-            android:fillColor="@color/launcher_photo"
-            android:fillType="evenOdd"
-            android:pathData="@string/launcher_photo_path" />
-        <path android:fillColor="@color/launcher_sun" android:pathData="@string/launcher_sun_path" />
+            android:strokeAlpha="0.35"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="0.9"
+            android:pathData="@string/launcher_tiles_path" />
     </group>
 </vector>

@@ -3,21 +3,38 @@
 SPDX-FileCopyrightText: The halogenOS Project
 SPDX-License-Identifier: Apache-2.0
 -->
+<!DOCTYPE resources [
+    <!ENTITY left_tile_outline
+        "M35,29 H46 A6,6 0,0 1 52,35 V73 A6,6 0,0 1 46,79 H35 A6,6 0,0 1 29,73 V35 A6,6 0,0 1 35,29 Z">
+    <!ENTITY top_right_tile_outline
+        "M62,29 H73 A6,6 0,0 1 79,35 V46 A6,6 0,0 1 73,52 H62 A6,6 0,0 1 56,46 V35 A6,6 0,0 1 62,29 Z">
+    <!ENTITY bottom_right_tile_outline
+        "M62,56 H73 A6,6 0,0 1 79,62 V73 A6,6 0,0 1 73,79 H62 A6,6 0,0 1 56,73 V62 A6,6 0,0 1 62,56 Z">
+]>
 <resources>
-    <color name="launcher_background">@android:color/system_accent1_700</color>
-    <color name="launcher_photo">@android:color/system_accent1_100</color>
-    <color name="launcher_sun">@android:color/system_accent2_600</color>
+    <color name="launcher_tile_shadow">#FF1A1260</color>
     <string name="launcher_photo_path" translatable="false">
-        M35,29 H46 A6,6 0,0 1 52,35 V73 A6,6 0,0 1 46,79 H35 A6,6 0,0 1 29,73 V35 A6,6 0,0 1 35,29 Z
+        &left_tile_outline;
         M32,65 C37.981,59.019 43.232,57.418 49,60.198 V73 Q49,76 46,76 H35 Q32,76 32,73 Z
         M45.8,41 a5.3,5.3 0,1 0,-10.6,0 a5.3,5.3 0,1 0,10.6,0 Z
-        M62,29 H73 A6,6 0,0 1 79,35 V46 A6,6 0,0 1 73,52 H62 A6,6 0,0 1 56,46 V35 A6,6 0,0 1 62,29 Z
+        &top_right_tile_outline;
         M59,44.5 C63,41.5 68.5,40.5 76,45 V46 Q76,49 73,49 H62 Q59,49 59,46 Z
-        M62,56 H73 A6,6 0,0 1 79,62 V73 A6,6 0,0 1 73,79 H62 A6,6 0,0 1 56,73 V62 A6,6 0,0 1 62,56 Z
+        &bottom_right_tile_outline;
         M59,65.7 C61.972,66.393 70.438,73.66 75.846,74.206 Q75.32,76 73,76 H62 Q59,76 59,73 Z
         M66.6,67 C69.8,63.5 73.1,64 76,67.5 V72 C72.3,71.1 69,68.8 66.6,67 Z
     </string>
-    <string name="launcher_sun_path" translatable="false">
-        M45.8,41 a5.3,5.3 0,1 0,-10.6,0 a5.3,5.3 0,1 0,10.6,0 Z
+    <string name="launcher_tiles_path" translatable="false">
+        &left_tile_outline;
+        &top_right_tile_outline;
+        &bottom_right_tile_outline;
+    </string>
+    <string name="launcher_cloud_path" translatable="false">
+        M67.38,35.9 A1.5,1.5 0 1 0 70.38,35.9 A1.5,1.5 0 1 0 67.38,35.9 Z
+        M69.11,35.09 A2.07,2.07 0 1 0 73.25,35.09 A2.07,2.07 0 1 0 69.11,35.09 Z
+        M71.87,36.02 A1.38,1.38 0 1 0 74.63,36.02 A1.38,1.38 0 1 0 71.87,36.02 Z
+        M68.88,35.9 L68.88,37.39 L73.25,37.39 L73.25,35.9 Z
+    </string>
+    <string name="launcher_wave_foam_path" translatable="false">
+        M55.54,46.14 C61.75,40.96 68.65,40.5 79.46,45.67 L79.46,47.4 C68.88,42.8 61.98,43.26 55.54,48.09 Z
     </string>
 </resources>
