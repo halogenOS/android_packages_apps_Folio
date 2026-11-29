@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -59,6 +58,7 @@ import org.halogenos.apps.folio.ui.AppTheme
 import org.halogenos.apps.folio.ui.actions.MediaCommand
 import org.halogenos.apps.folio.ui.extensions.androidx.compose.ui.unit.toPixelSize
 import org.halogenos.apps.folio.ui.extensions.org.halogenos.apps.folio.core.viewer.toOffset
+import org.halogenos.apps.folio.ui.notices.Notices
 
 private const val DISMISS_SHRINK = 0.15f
 private const val CHROME_FADE_RATE = 4f
@@ -81,14 +81,14 @@ fun MediaViewer(
     pages: ViewerContent.Pages,
     services: ViewerServices,
     requests: ViewerRequests,
-    snackbar: SnackbarHostState,
-    snackbarHost: @Composable () -> Unit,
+    notices: Notices,
+    noticeHost: @Composable () -> Unit,
     opening: PhotoOpening? = null,
     actionsEnabled: Boolean = true,
 ) {
     AppTheme(dark = true) {
         val pager = rememberPagerState(pages.current) { pages.files.size }
-        ViewerPages(pages, pager, services, requests, snackbar, snackbarHost, opening, actionsEnabled)
+        ViewerPages(pages, pager, services, requests, notices, noticeHost, opening, actionsEnabled)
     }
 }
 
@@ -98,8 +98,8 @@ private fun ViewerPages(
     pager: PagerState,
     services: ViewerServices,
     requests: ViewerRequests,
-    snackbar: SnackbarHostState,
-    snackbarHost: @Composable () -> Unit,
+    notices: Notices,
+    noticeHost: @Composable () -> Unit,
     opening: PhotoOpening?,
     actionsEnabled: Boolean,
 ) {
@@ -261,7 +261,7 @@ private fun ViewerPages(
             Modifier.align(Alignment.BottomCenter).onSizeChanged { bottomChrome = with(density) { it.height.toDp() } },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            snackbarHost()
+            noticeHost()
             if (controls.visible) {
                 ViewerBottomBar(buttonsFor(pages, actionsEnabled, requests, ::move), chrome, modifier = fade)
             } else {
@@ -271,7 +271,7 @@ private fun ViewerPages(
     }
     wallpaper?.let { file ->
         WallpaperDialog(file, services.wallpapers, onDismiss = { wallpaper = null }) { result ->
-            scope.launch { snackbar.showSnackbar(resources.getString(result.message)) }
+            scope.launch { notices.show(resources.getString(result.message)) }
         }
     }
 }

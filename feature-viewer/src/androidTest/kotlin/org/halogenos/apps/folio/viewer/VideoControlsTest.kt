@@ -5,7 +5,6 @@ package org.halogenos.apps.folio.viewer
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -28,6 +27,7 @@ import org.halogenos.apps.folio.core.media.MimeType
 import org.halogenos.apps.folio.core.media.OpenedContent
 import org.halogenos.apps.folio.core.video.FrameStep
 import org.halogenos.apps.folio.store.settings.ViewerSettings
+import org.halogenos.apps.folio.ui.notices.Notices
 import org.halogenos.apps.folio.ui.R as UiR
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -130,8 +130,8 @@ class VideoControlsTest {
                     pages = ViewerContent.Pages(listOf(file), current = 0),
                     services = viewerServices(photos = emptyMap(), positions = positions.store),
                     requests = requests,
-                    snackbar = remember { SnackbarHostState() },
-                    snackbarHost = {},
+                    notices = remember { Notices() },
+                    noticeHost = {},
                 )
             }
         }

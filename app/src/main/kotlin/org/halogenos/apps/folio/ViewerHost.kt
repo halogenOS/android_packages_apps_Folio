@@ -4,7 +4,6 @@
 package org.halogenos.apps.folio
 
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,6 +20,7 @@ import org.halogenos.apps.folio.library.details.MediaDetailsDialog
 import org.halogenos.apps.folio.library.screen.ActionRequests
 import org.halogenos.apps.folio.library.screen.LibraryServices
 import org.halogenos.apps.folio.ui.AppTheme
+import org.halogenos.apps.folio.ui.notices.Notices
 import org.halogenos.apps.folio.viewer.MediaViewer
 import org.halogenos.apps.folio.viewer.PhotoOpening
 import org.halogenos.apps.folio.viewer.ViewerRequests
@@ -30,8 +30,8 @@ internal class ViewerDependencies(
     val services: LibraryServices,
     val viewer: ViewerServices,
     val actionRequests: ActionRequests,
-    val snackbar: SnackbarHostState,
-    val snackbarHost: @Composable () -> Unit,
+    val notices: Notices,
+    val noticeHost: @Composable () -> Unit,
     val access: AccessRequest,
     val onRequestAccess: () -> Unit,
 )
@@ -50,7 +50,7 @@ internal fun ViewerHost(
     val progress by services.actions.progress.collectAsStateWithLifecycle()
     var information by remember { mutableStateOf<MediaFile?>(null) }
     val editor = rememberLauncherForActivityResult(EditMedia) { saved ->
-        saved?.let { scope.launch { dependencies.snackbar.showSnackbar(resources.getString(R.string.saved_copy)) } }
+        saved?.let { scope.launch { dependencies.notices.show(resources.getString(R.string.saved_copy)) } }
     }
     val requests = ViewerRequests(
         onClose = onClose,
@@ -65,8 +65,8 @@ internal fun ViewerHost(
         pages,
         dependencies.viewer,
         requests,
-        dependencies.snackbar,
-        dependencies.snackbarHost,
+        dependencies.notices,
+        dependencies.noticeHost,
         opening,
         actionsEnabled = progress == null,
     )

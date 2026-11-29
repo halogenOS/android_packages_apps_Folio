@@ -3,7 +3,6 @@
 
 package org.halogenos.apps.folio.library
 
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -16,6 +15,7 @@ import org.halogenos.apps.folio.library.screen.LibraryRequests
 import org.halogenos.apps.folio.library.screen.LibraryScreen
 import org.halogenos.apps.folio.library.screen.rememberActionRequests
 import org.halogenos.apps.folio.ui.AppTheme
+import org.halogenos.apps.folio.ui.notices.Notices
 import org.halogenos.apps.folio.ui.R as UiR
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -42,7 +42,7 @@ class AccessStatesTest {
                     permissions = permissions,
                     picker = null,
                     requests = LibraryRequests(onRequestAccess = { requests++ }, onOpen = { _, _ -> }, onPick = {}),
-                    actionRequests = rememberActionRequests(services.actions, remember { SnackbarHostState() }),
+                    actionRequests = rememberActionRequests(services.actions, remember { Notices() }),
                     snackbarHost = {},
                 )
             }

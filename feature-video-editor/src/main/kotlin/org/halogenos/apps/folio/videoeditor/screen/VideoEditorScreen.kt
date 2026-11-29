@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -31,6 +30,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.halogenos.apps.folio.engine.export.run.SavedMedia
+import org.halogenos.apps.folio.ui.notices.Notices
 import org.halogenos.apps.folio.videoeditor.R
 import org.halogenos.apps.folio.videoeditor.design.DialogAction
 import org.halogenos.apps.folio.videoeditor.design.DialogEmphasis
@@ -63,7 +63,7 @@ internal fun VideoEditorScreen(
     val notice by session.exports.notice.collectAsStateWithLifecycle()
     val finished by rememberUpdatedState(onFinished)
     val scope = rememberCoroutineScope()
-    val messages = remember { SnackbarHostState() }
+    val notices = remember { Notices() }
     val saveOrigin = remember { FocusRequester() }
     var discarding by rememberSaveable { mutableStateOf(false) }
     var savedAcknowledged by rememberSaveable { mutableStateOf(false) }
@@ -82,7 +82,7 @@ internal fun VideoEditorScreen(
     val chrome = EditorChrome(
         session = session,
         exportStart = rememberExportStart(notifications, session.exports::startOfferedSave),
-        messages = messages,
+        notices = notices,
         saveOrigin = saveOrigin,
         timeline = rememberTimelineView(),
         onClose = close,
@@ -116,7 +116,7 @@ internal fun VideoEditorScreen(
                     opened?.let { OpenedEditor(chrome, it, shown.view) } ?: Opening(chrome)
             }
         }
-        SaveNotices(notice, messages, session.exports::clearNotice)
+        SaveNotices(notice, notices, session.exports::clearNotice)
         if (discarding) {
             DiscardDialog(
                 onKeepEditing = { discarding = false },

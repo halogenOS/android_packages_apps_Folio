@@ -4,7 +4,6 @@
 package org.halogenos.apps.folio.library.screen
 
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -26,6 +25,7 @@ import org.halogenos.apps.folio.store.actions.MediaActions
 import org.halogenos.apps.folio.store.actions.RequestOutcome
 import org.halogenos.apps.folio.ui.actions.MediaCommand
 import org.halogenos.apps.folio.ui.actions.label
+import org.halogenos.apps.folio.ui.notices.Notices
 import org.halogenos.apps.folio.ui.R as UiR
 
 @Stable
@@ -62,17 +62,17 @@ class ActionRequests internal constructor(
 }
 
 @Composable
-fun rememberActionRequests(actions: MediaActions, snackbar: SnackbarHostState): ActionRequests {
+fun rememberActionRequests(actions: MediaActions, notices: Notices): ActionRequests {
     val scope = rememberCoroutineScope()
     val resources = LocalResources.current
     val context = LocalContext.current
-    return remember(actions, snackbar, scope, resources, context) {
+    return remember(actions, notices, scope, resources, context) {
         ActionRequests(
             start = { request ->
                 when (actions.request(request)) {
                     RequestOutcome.STARTED -> Unit
                     RequestOutcome.BUSY ->
-                        scope.launch { snackbar.showSnackbar(resources.getString(R.string.action_busy)) }
+                        scope.launch { notices.show(resources.getString(R.string.action_busy)) }
                 }
             },
             share = { files -> context.startActivity(shareIntent(context.contentResolver, files)) },

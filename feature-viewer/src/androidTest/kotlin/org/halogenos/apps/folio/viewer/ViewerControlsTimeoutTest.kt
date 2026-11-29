@@ -5,7 +5,6 @@ package org.halogenos.apps.folio.viewer
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -24,6 +23,7 @@ import org.halogenos.apps.folio.core.media.MediaKey
 import org.halogenos.apps.folio.core.media.MediaKind
 import org.halogenos.apps.folio.core.media.MediaRow
 import org.halogenos.apps.folio.core.media.MimeType
+import org.halogenos.apps.folio.ui.notices.Notices
 import org.junit.Rule
 import org.junit.Test
 import org.halogenos.apps.folio.ui.R as UiR
@@ -100,8 +100,8 @@ class ViewerControlsTimeoutTest {
                     pages = ViewerContent.Pages(listOf(item), current = 0),
                     services = services,
                     requests = requests,
-                    snackbar = remember { SnackbarHostState() },
-                    snackbarHost = {},
+                    notices = remember { Notices() },
+                    noticeHost = {},
                 )
             }
         }

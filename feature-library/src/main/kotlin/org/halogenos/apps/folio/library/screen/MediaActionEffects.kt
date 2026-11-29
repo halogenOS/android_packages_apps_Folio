@@ -9,7 +9,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts.StartIntentSenderForResult
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,12 +19,13 @@ import org.halogenos.apps.folio.core.library.ActionOutcome
 import org.halogenos.apps.folio.core.library.ActionRequest
 import org.halogenos.apps.folio.core.library.MediaAction
 import org.halogenos.apps.folio.library.R
+import org.halogenos.apps.folio.ui.notices.Notices
 import org.halogenos.apps.folio.ui.steps.label
 import org.halogenos.apps.folio.store.actions.ConsentResult
 import org.halogenos.apps.folio.store.actions.MediaActions
 
 @Composable
-fun MediaActionEffects(actions: MediaActions, snackbar: SnackbarHostState, onRequest: (ActionRequest) -> Unit) {
+fun MediaActionEffects(actions: MediaActions, notices: Notices, onRequest: (ActionRequest) -> Unit) {
     val consent = rememberLauncherForActivityResult(StartIntentSenderForResult()) { actions.onConsent(it.consent) }
     LaunchedEffect(actions, consent) {
         actions.consentRequests.collect { consent.launch(IntentSenderRequest.Builder(it).build()) }
@@ -35,9 +35,9 @@ fun MediaActionEffects(actions: MediaActions, snackbar: SnackbarHostState, onReq
         actions.notices.collect { notice ->
             launch {
                 val step = notice.nextStep
-                val result = snackbar.showSnackbar(
+                val result = notices.show(
                     resources.message(notice),
-                    actionLabel = step?.let { resources.getString(it.label) },
+                    action = step?.let { resources.getString(it.label) },
                 )
                 if (result == SnackbarResult.ActionPerformed && step != null) onRequest(step.request)
             }

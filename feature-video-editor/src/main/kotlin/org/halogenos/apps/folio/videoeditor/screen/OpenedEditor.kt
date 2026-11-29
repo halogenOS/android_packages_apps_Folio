@@ -3,7 +3,6 @@
 
 package org.halogenos.apps.folio.videoeditor.screen
 
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -17,6 +16,7 @@ import org.halogenos.apps.folio.edit.draft.EditorView
 import org.halogenos.apps.folio.engine.preview.EditorTransport
 import org.halogenos.apps.folio.engine.preview.PreviewClocks
 import org.halogenos.apps.folio.engine.preview.PreviewTransport
+import org.halogenos.apps.folio.ui.notices.Notices
 import org.halogenos.apps.folio.videoeditor.export.ExportCard
 import org.halogenos.apps.folio.videoeditor.export.ExportCardActions
 import org.halogenos.apps.folio.videoeditor.result.ResultReview
@@ -47,7 +47,7 @@ import org.halogenos.apps.folio.videoeditor.workspace.WorkspaceParts
 internal class EditorChrome(
     val session: VideoEditorSession,
     val exportStart: ExportStart,
-    val messages: SnackbarHostState,
+    val notices: Notices,
     val saveOrigin: FocusRequester,
     val timeline: TimelineView,
     val onClose: () -> Unit,
@@ -99,7 +99,7 @@ private fun Workspace(
 ) {
     val session = chrome.session
     val parts = WorkspaceParts(
-        messages = chrome.messages,
+        notices = chrome.notices,
         saves = session.exports,
         timeline = { slot -> EditorTimeline(chrome, video, transport, slot) },
         sheet = { host -> SaveSheetOver(chrome, video, host) },

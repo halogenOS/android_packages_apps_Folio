@@ -6,8 +6,6 @@ package org.halogenos.apps.folio
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -40,6 +38,7 @@ import org.halogenos.apps.folio.store.library.Resolution
 import org.halogenos.apps.folio.ui.AppTheme
 import org.halogenos.apps.folio.ui.anchors.LocalTileAnchors
 import org.halogenos.apps.folio.ui.anchors.TileAnchors
+import org.halogenos.apps.folio.ui.notices.Notices
 import org.halogenos.apps.folio.viewer.HideOpeningTile
 import org.halogenos.apps.folio.viewer.PhotoLaunch
 import org.halogenos.apps.folio.viewer.PhotoOpening
@@ -62,16 +61,16 @@ internal fun AppShell(
     requests: ShellRequests,
 ) {
     val anchors = remember { TileAnchors() }
-    val snackbar = remember { SnackbarHostState() }
-    val snackbarHost: @Composable () -> Unit = remember(snackbar) { { SnackbarHost(snackbar) } }
-    val actionRequests = rememberActionRequests(services.actions, snackbar)
-    MediaActionEffects(services.actions, snackbar, actionRequests::run)
+    val notices = remember { Notices() }
+    val noticeHost: @Composable () -> Unit = remember(notices) { { notices.Host() } }
+    val actionRequests = rememberActionRequests(services.actions, notices)
+    MediaActionEffects(services.actions, notices, actionRequests::run)
     val dependencies = ViewerDependencies(
         services,
         viewer,
         actionRequests,
-        snackbar,
-        snackbarHost,
+        notices,
+        noticeHost,
         permissions.request,
         requests.onRequestAccess,
     )
@@ -103,7 +102,7 @@ internal fun AppShell(
                         onPick = requests.onPick,
                     ),
                     actionRequests = actionRequests,
-                    snackbarHost = if (viewing) ({}) else snackbarHost,
+                    snackbarHost = if (viewing) ({}) else noticeHost,
                 )
             }
             when (launch) {

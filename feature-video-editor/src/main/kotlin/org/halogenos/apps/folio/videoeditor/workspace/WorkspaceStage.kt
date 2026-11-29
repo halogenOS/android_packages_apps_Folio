@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -24,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import org.halogenos.apps.folio.core.video.SourceTime
 import org.halogenos.apps.folio.engine.preview.EditorTransport
 import org.halogenos.apps.folio.ui.controls.CompareButton
+import org.halogenos.apps.folio.ui.notices.Notices
 import org.halogenos.apps.folio.videoeditor.design.EditorSnackbarHost
 import org.halogenos.apps.folio.videoeditor.design.EditorSpacing
 import org.halogenos.apps.folio.videoeditor.design.ValueHud
@@ -45,7 +45,7 @@ internal fun WorkspaceStage(
     stage: WorkspacePreviewStage,
     editing: Boolean,
     saving: Boolean,
-    messages: SnackbarHostState,
+    notices: Notices,
     onTypeTime: () -> Unit,
 ) {
     val active = selection.active
@@ -65,7 +65,7 @@ internal fun WorkspaceStage(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(EditorSpacing.Gap),
         ) {
-            EditorSnackbarHost(messages)
+            EditorSnackbarHost(notices)
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 if (!saving && transport != null && frameClock != null) {
                     StagePosition(transport, frameClock, video.facts.duration, onTypeTime)

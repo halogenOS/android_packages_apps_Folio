@@ -6,7 +6,6 @@ package org.halogenos.apps.folio.viewer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -28,6 +27,7 @@ import org.halogenos.apps.folio.core.library.ViewerContent
 import org.halogenos.apps.folio.core.media.MediaItem
 import org.halogenos.apps.folio.store.library.contentUri
 import org.halogenos.apps.folio.store.settings.ViewerSettings
+import org.halogenos.apps.folio.ui.notices.Notices
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Rule
@@ -166,8 +166,8 @@ class ViewerEdgeNavigationTest {
                         pages = ViewerContent.Pages(items, current = 0),
                         services = services,
                         requests = requests,
-                        snackbar = remember { SnackbarHostState() },
-                        snackbarHost = {},
+                        notices = remember { Notices() },
+                        noticeHost = {},
                     )
                 }
             }

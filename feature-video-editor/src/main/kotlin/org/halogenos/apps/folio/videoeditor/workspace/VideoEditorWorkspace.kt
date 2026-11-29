@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -31,6 +30,7 @@ import org.halogenos.apps.folio.core.video.SourceTime
 import org.halogenos.apps.folio.edit.draft.EditorView
 import org.halogenos.apps.folio.engine.preview.EditorTransport
 import org.halogenos.apps.folio.engine.preview.PreviewTransport
+import org.halogenos.apps.folio.ui.notices.Notices
 import org.halogenos.apps.folio.videoeditor.design.ProvideDragFeedback
 import org.halogenos.apps.folio.videoeditor.design.ToolTabBar
 import org.halogenos.apps.folio.videoeditor.session.OpenedVideo
@@ -53,7 +53,7 @@ internal class TimelineSlot(
 )
 
 internal class WorkspaceParts(
-    val messages: SnackbarHostState,
+    val notices: Notices,
     val saves: SaveHost,
     val timeline: @Composable (TimelineSlot) -> Unit,
     val sheet: @Composable (ToolHost) -> Unit,
@@ -168,7 +168,7 @@ private fun WorkspaceSlots(
                 stage,
                 editing,
                 saving,
-                parts.messages,
+                parts.notices,
                 onTypeTime,
             )
             WorkspaceSlot.TRANSPORT -> transport?.let { EditTransportRow(video, editing, it) }
