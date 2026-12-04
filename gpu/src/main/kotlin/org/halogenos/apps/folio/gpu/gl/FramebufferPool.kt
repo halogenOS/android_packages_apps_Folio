@@ -5,17 +5,20 @@ package org.halogenos.apps.folio.gpu.gl
 
 import android.opengl.GLES30
 import org.halogenos.apps.folio.core.media.PixelSize
+import org.halogenos.apps.folio.gpu.FramebufferLeases
+import org.halogenos.apps.folio.gpu.FramebufferStorage
 import org.halogenos.apps.folio.gpu.GlBudget
 import org.halogenos.apps.folio.gpu.GlFailure
+import org.halogenos.apps.folio.gpu.PooledFramebuffer
 import org.halogenos.apps.folio.gpu.WorkingFormat
 
 class Framebuffer private constructor(
-    val size: PixelSize,
-    val format: WorkingFormat,
+    override val size: PixelSize,
+    override val format: WorkingFormat,
     val texture: GlTexture,
     private val id: Int,
     private val charge: GlBudget.Charge,
-) {
+) : PooledFramebuffer {
     val target = DrawTarget(id, size)
 
     internal fun delete() {
@@ -53,45 +56,37 @@ class Framebuffer private constructor(
     }
 }
 
-class FramebufferPool internal constructor(private val context: GlContext, private val budget: GlBudget) :
-    AutoCloseable {
-    private val idle = ArrayDeque<Framebuffer>()
-    private val leased = mutableSetOf<Framebuffer>()
+class FramebufferPool internal constructor(private val context: GlContext, budget: GlBudget) : AutoCloseable {
+    private val leases = FramebufferLeases(budget, GlFramebufferStorage)
 
     fun lease(size: PixelSize, format: WorkingFormat): Framebuffer {
         context.checkThread()
-        val framebuffer = idle.firstOrNull { it.size == size && it.format == format }?.also(idle::remove)
-            ?: allocate(size, format)
-        leased += framebuffer
-        return framebuffer
+        val maxSide = context.capabilities.maxSide
+        if (size.longSide > maxSide) throw GlFailure.TooLarge(size, maxSide)
+        return leases.lease(size, format)
     }
 
     fun recycle(framebuffer: Framebuffer) {
         context.checkThread()
-        check(leased.remove(framebuffer)) { "The framebuffer is not leased from this pool" }
-        idle.addLast(framebuffer)
+        leases.recycle(framebuffer)
     }
 
     fun trimIdle() {
         context.checkThread()
-        idle.forEach(Framebuffer::delete)
-        idle.clear()
+        leases.trimIdle()
     }
 
     override fun close() {
         context.checkThread()
-        (idle + leased).forEach(Framebuffer::delete)
-        idle.clear()
-        leased.clear()
+        leases.close()
     }
+}
 
-    private fun allocate(size: PixelSize, format: WorkingFormat): Framebuffer {
-        val maxSide = context.capabilities.maxSide
-        if (size.longSide > maxSide) throw GlFailure.TooLarge(size, maxSide)
-        val bytes = format.bytes(size)
-        while (!budget.fits(bytes) && idle.isNotEmpty()) idle.removeFirst().delete()
-        return Framebuffer.allocate(size, format, budget.charge(bytes))
-    }
+private object GlFramebufferStorage : FramebufferStorage<Framebuffer> {
+    override fun allocate(size: PixelSize, format: WorkingFormat, charge: GlBudget.Charge): Framebuffer =
+        Framebuffer.allocate(size, format, charge)
+
+    override fun delete(framebuffer: Framebuffer) = framebuffer.delete()
 }
 
 private val WorkingFormat.storage: TextureStorage

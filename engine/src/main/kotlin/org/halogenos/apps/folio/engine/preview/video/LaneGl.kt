@@ -74,7 +74,7 @@ internal class LaneGl private constructor(
 
     fun convertInto(size: PixelSize) {
         if (size == frameSize) return
-        ring.clear()
+        trim()
         frameSize = size
     }
 
@@ -172,7 +172,7 @@ internal class LaneGl private constructor(
 
     private fun chooseFormat() {
         val next = chosenFormat()
-        if (next != format) ring.clear()
+        if (next != format) trim()
         format = next
     }
 

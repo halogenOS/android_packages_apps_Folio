@@ -20,6 +20,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.halogenos.apps.folio.core.bytes.ByteSize
 import org.halogenos.apps.folio.core.media.PixelSize
+import org.halogenos.apps.folio.core.memory.SpareMemory
 import org.halogenos.apps.folio.core.video.SourceTime
 import org.halogenos.apps.folio.media.decode.DecodeFailure
 

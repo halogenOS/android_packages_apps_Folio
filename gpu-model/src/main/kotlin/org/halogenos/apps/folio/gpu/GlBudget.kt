@@ -6,8 +6,10 @@ package org.halogenos.apps.folio.gpu
 import org.halogenos.apps.folio.core.bytes.ByteSize
 import org.halogenos.apps.folio.core.bytes.mebibytes
 import org.halogenos.apps.folio.core.media.PixelSize
+import org.halogenos.apps.folio.core.memory.InstalledMemory
+import org.halogenos.apps.folio.core.memory.SpareMemory
 
-class GlBudget(val limit: ByteSize) {
+class GlBudget(val limit: ByteSize, private val spare: SpareMemory) {
     var charged = ByteSize.ZERO
         private set
 
@@ -26,10 +28,18 @@ class GlBudget(val limit: ByteSize) {
     }
 
     fun admit(frame: PixelSize, capabilities: GlCapabilities) {
-        if (frame.longSide > capabilities.maxSide) throw GlFailure.TooLarge(frame, capabilities.maxSide)
+        refusalOf(frame, capabilities)?.let { throw it }
         val working = WorkingFormat.RGBA8.workingSet(frame)
-        if (working > limit) {
-            throw GlFailure.OutOfMemory.Budget(requested = working, charged = ByteSize.ZERO, limit = limit)
+        val available = spare.beforeLowMemory()
+        if (working > available) throw GlFailure.OutOfMemory.LowMemory(requested = working, spare = available)
+    }
+
+    fun refusalOf(frame: PixelSize, capabilities: GlCapabilities): GlFailure? {
+        val working = WorkingFormat.RGBA8.workingSet(frame)
+        return when {
+            frame.longSide > capabilities.maxSide -> GlFailure.TooLarge(frame, capabilities.maxSide)
+            working > limit -> GlFailure.OutOfMemory.Budget(requested = working, charged = ByteSize.ZERO, limit = limit)
+            else -> null
         }
     }
 
@@ -45,10 +55,13 @@ class GlBudget(val limit: ByteSize) {
 
     companion object {
         private val CEILING = 160.mebibytes
-        private const val HEAP_SHARE_NUMERATOR = 2
-        private const val HEAP_SHARE_DENOMINATOR = 5
+        private const val DEVICE_MEMORY_SHARE_DENOMINATOR = 24
+        private const val LOW_RAM_DEVICE_MEMORY_SHARE_DENOMINATOR = 48
 
-        fun limitForHeapClass(heapClass: ByteSize): ByteSize =
-            minOf(CEILING, heapClass * HEAP_SHARE_NUMERATOR / HEAP_SHARE_DENOMINATOR)
+        fun limitFor(memory: InstalledMemory): ByteSize {
+            val denominator =
+                if (memory.lowRamDevice) LOW_RAM_DEVICE_MEMORY_SHARE_DENOMINATOR else DEVICE_MEMORY_SHARE_DENOMINATOR
+            return minOf(CEILING, memory.total / denominator)
+        }
     }
 }

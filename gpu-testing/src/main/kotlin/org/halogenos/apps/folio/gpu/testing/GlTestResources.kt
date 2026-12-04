@@ -3,11 +3,9 @@
 
 package org.halogenos.apps.folio.gpu.testing
 
-import android.app.ActivityManager
 import android.content.Context
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.runBlocking
-import org.halogenos.apps.folio.core.bytes.mebibytes
 import org.halogenos.apps.folio.core.media.PixelSize
 import org.halogenos.apps.folio.core.video.ResultTime
 import org.halogenos.apps.folio.dsp.image.ArgbImage
@@ -27,13 +25,11 @@ import org.halogenos.apps.folio.gpu.graph.FrameTime
 import org.halogenos.apps.folio.gpu.graph.GraphPass
 import org.halogenos.apps.folio.gpu.graph.PassRenderings
 import org.halogenos.apps.folio.gpu.graph.editPassRenderings
+import org.halogenos.apps.folio.gpu.memory.DeviceGlMemory
 
 val targetContext: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
 
-fun deviceBudget(): GlBudget {
-    val heapClass = checkNotNull(targetContext.getSystemService(ActivityManager::class.java)).memoryClass
-    return GlBudget(GlBudget.limitForHeapClass(heapClass.mebibytes))
-}
+fun deviceBudget(): GlBudget = DeviceGlMemory(targetContext).budget()
 
 fun <T> onGl(
     budget: GlBudget = deviceBudget(),

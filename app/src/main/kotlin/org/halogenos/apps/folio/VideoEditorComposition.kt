@@ -19,7 +19,6 @@ import org.halogenos.apps.folio.engine.export.publish.FramePublisher
 import org.halogenos.apps.folio.engine.export.render.AndroidResultRenderer
 import org.halogenos.apps.folio.engine.export.save.SaveServices
 import org.halogenos.apps.folio.engine.export.staged.CacheSpace
-import org.halogenos.apps.folio.engine.filmstrip.DeviceSpareMemory
 import org.halogenos.apps.folio.engine.filmstrip.Filmstrip
 import org.halogenos.apps.folio.engine.filmstrip.FilmstripSource
 import org.halogenos.apps.folio.engine.preview.EditorPreviewOpener
@@ -30,6 +29,7 @@ import org.halogenos.apps.folio.gpu.GlFailure
 import org.halogenos.apps.folio.gpu.gl.GeneratedTextures
 import org.halogenos.apps.folio.gpu.gl.GlPlatform
 import org.halogenos.apps.folio.gpu.graph.editPassRenderings
+import org.halogenos.apps.folio.gpu.memory.DeviceSpareMemory
 import org.halogenos.apps.folio.logging.warn
 import org.halogenos.apps.folio.media.audio.analysis.AnalysisCache
 import org.halogenos.apps.folio.media.audio.analysis.FileAnalysisFiles
@@ -128,8 +128,9 @@ private fun Context.audioAnalysisCache(): AnalysisCache {
 }
 
 private suspend fun GlExport.checkGraphics(): GraphicsCheck = try {
-    val maxSide = capabilities().maxSide
-    GraphicsCheck.Available(GraphicsCapacity { frame -> frame.longSide <= maxSide })
+    val capabilities = capabilities()
+    val budget = platform.budget()
+    GraphicsCheck.Available(GraphicsCapacity { frame -> budget.refusalOf(frame, capabilities) == null })
 } catch (failure: GlFailure) {
     warn("The graphics check for rendered saves failed", failure)
     GraphicsCheck.Failed

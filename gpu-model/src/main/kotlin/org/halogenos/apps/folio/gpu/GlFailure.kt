@@ -61,6 +61,9 @@ sealed class GlFailure(message: String, val kind: GlFailureKind, cause: Throwabl
         class Budget(val requested: ByteSize, val charged: ByteSize, val limit: ByteSize) :
             OutOfMemory("$requested do not fit beside $charged of the $limit budget", GlFailureKind.INPUT)
 
+        class LowMemory(val requested: ByteSize, val spare: ByteSize) :
+            OutOfMemory("$requested exceed the $spare the system spares before low memory", GlFailureKind.RUN)
+
         class Driver(val call: String) : OutOfMemory("$call ran out of GPU memory", GlFailureKind.RUN)
     }
 

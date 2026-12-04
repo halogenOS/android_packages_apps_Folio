@@ -1,15 +1,12 @@
 // SPDX-FileCopyrightText: The halogenOS Project
 // SPDX-License-Identifier: Apache-2.0
 
-package org.halogenos.apps.folio.engine.filmstrip
+package org.halogenos.apps.folio.gpu.memory
 
 import android.app.ActivityManager
 import android.content.Context
 import org.halogenos.apps.folio.core.bytes.ByteSize
-
-fun interface SpareMemory {
-    fun beforeLowMemory(): ByteSize
-}
+import org.halogenos.apps.folio.core.memory.SpareMemory
 
 class DeviceSpareMemory(context: Context) : SpareMemory {
     private val activities = checkNotNull(context.getSystemService(ActivityManager::class.java))

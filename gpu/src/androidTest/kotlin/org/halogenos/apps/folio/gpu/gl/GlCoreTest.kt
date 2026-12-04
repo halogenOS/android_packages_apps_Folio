@@ -7,6 +7,7 @@ import android.opengl.GLES30
 import kotlinx.coroutines.runBlocking
 import org.halogenos.apps.folio.core.bytes.ByteSize
 import org.halogenos.apps.folio.core.media.PixelSize
+import org.halogenos.apps.folio.core.memory.SpareMemory
 import org.halogenos.apps.folio.gpu.GlBudget
 import org.halogenos.apps.folio.gpu.GlFailure
 import org.halogenos.apps.folio.gpu.GlStatus
@@ -86,7 +87,7 @@ class GlCoreTest {
     fun thePoolKeepsWithinItsBudgetAndReusesIdleFramebuffers() {
         val size = PixelSize(64, 64)
         val frame = WorkingFormat.RGBA8.bytes(size)
-        val budget = GlBudget(frame * 3)
+        val budget = GlBudget(limit = frame * 3, spare = SpareMemory { frame * 3 })
         onGl(budget) {
             val leased = List(3) { framebuffers.lease(size, WorkingFormat.RGBA8) }
             val refused = assertThrows(GlFailure.OutOfMemory.Budget::class.java) {

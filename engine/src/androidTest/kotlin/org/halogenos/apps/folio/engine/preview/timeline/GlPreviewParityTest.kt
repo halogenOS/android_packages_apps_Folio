@@ -3,12 +3,10 @@
 
 package org.halogenos.apps.folio.engine.preview.timeline
 
-import android.app.ActivityManager
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlin.math.sin
 import kotlinx.coroutines.runBlocking
 import org.halogenos.apps.folio.core.bytes.ByteSize
-import org.halogenos.apps.folio.core.bytes.mebibytes
 import org.halogenos.apps.folio.core.media.PixelSize
 import org.halogenos.apps.folio.core.video.FrameIndex
 import org.halogenos.apps.folio.core.video.ResultTime
@@ -43,6 +41,7 @@ import org.halogenos.apps.folio.gpu.gl.withGlThread
 import org.halogenos.apps.folio.gpu.graph.FrameTime
 import org.halogenos.apps.folio.gpu.graph.GraphPass
 import org.halogenos.apps.folio.gpu.graph.editPassRenderings
+import org.halogenos.apps.folio.gpu.memory.DeviceGlMemory
 import org.halogenos.apps.folio.gpu.yuvEncoding
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -132,10 +131,7 @@ class GlPreviewParityTest {
         planes.forEach { it.samples.rewind() }
     }
 
-    private fun deviceBudget(): GlBudget {
-        val heapClass = checkNotNull(context.getSystemService(ActivityManager::class.java)).memoryClass
-        return GlBudget(GlBudget.limitForHeapClass(heapClass.mebibytes))
-    }
+    private fun deviceBudget(): GlBudget = DeviceGlMemory(context).budget()
 
     private fun <T> onGl(budget: GlBudget, block: suspend GlResources.() -> T): T = runBlocking {
         val shaders = ShaderSource.of(context.assets)

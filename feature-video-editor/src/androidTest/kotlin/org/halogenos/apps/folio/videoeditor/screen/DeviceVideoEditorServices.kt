@@ -25,7 +25,6 @@ import org.halogenos.apps.folio.engine.export.render.AndroidResultRenderer
 import org.halogenos.apps.folio.engine.export.save.SaveServices
 import org.halogenos.apps.folio.engine.export.staged.CacheSpace
 import org.halogenos.apps.folio.engine.export.staged.RetainedRender
-import org.halogenos.apps.folio.engine.filmstrip.DeviceSpareMemory
 import org.halogenos.apps.folio.engine.filmstrip.Filmstrip
 import org.halogenos.apps.folio.engine.filmstrip.FilmstripSource
 import org.halogenos.apps.folio.engine.preview.EditorPreviewOpener
@@ -35,6 +34,7 @@ import org.halogenos.apps.folio.engine.source.readVideoSource
 import org.halogenos.apps.folio.gpu.gl.GeneratedTextures
 import org.halogenos.apps.folio.gpu.gl.GlPlatform
 import org.halogenos.apps.folio.gpu.graph.editPassRenderings
+import org.halogenos.apps.folio.gpu.memory.DeviceSpareMemory
 import org.halogenos.apps.folio.media.audio.analysis.AnalysisCache
 import org.halogenos.apps.folio.media.audio.analysis.FileAnalysisFiles
 import org.halogenos.apps.folio.media.audio.analysis.LoudnessAnalysis
