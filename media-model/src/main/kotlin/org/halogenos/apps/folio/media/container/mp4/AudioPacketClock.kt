@@ -26,15 +26,28 @@ data class AudioPacketClock(val rate: SampleRate, val samplesPerPacket: Long, va
         return if (samples < 0) -rate.framesToUs(-samples) else rate.framesToUs(samples)
     }
 
-    fun trailingPadding(packets: Int, presentedSamples: Long): Long {
-        val padding = codedSamples(packets) - Math.addExact(presentedSamples, primingSamples)
-        check(padding in 0 until samplesPerPacket) {
-            "$packets coded audio packets do not end within one packet after $presentedSamples presented samples"
-        }
-        return padding
+    fun queuedSamples(presentedSamples: Long): Long {
+        require(presentedSamples > 0) { "An encoder presents at least one sample" }
+        val packets = packetsSpanning(Math.addExact(presentedSamples, primingSamples))
+        return Math.multiplyExact(packets, samplesPerPacket) - primingSamples
     }
 
-    fun checkCovers(packets: Int, end: MediaDuration) {
-        trailingPadding(packets, rate.nearestFrame(end.us))
+    fun flushedPackets(queuedSamples: Long): IntRange {
+        require(queuedSamples > 0) { "An encoder flushes at least one queued sample" }
+        val exactDelay = packetsSpanning(Math.addExact(queuedSamples, primingSamples))
+        val wholePacketDelay = Math.addExact(packetsSpanning(queuedSamples), packetsSpanning(primingSamples))
+        return Math.toIntExact(exactDelay)..Math.toIntExact(wholePacketDelay)
     }
+
+    fun checkFlushed(packets: Int, queuedSamples: Long) {
+        val flushed = flushedPackets(queuedSamples)
+        check(packets in flushed) {
+            "$packets coded audio packets do not flush $queuedSamples queued samples after a delay of " +
+                "$primingSamples samples in $flushed packets"
+        }
+    }
+
+    fun checkCovers(packets: Int, end: MediaDuration) = checkFlushed(packets, queuedSamples(rate.nearestFrame(end.us)))
+
+    private fun packetsSpanning(samples: Long): Long = Math.addExact(samples, samplesPerPacket - 1) / samplesPerPacket
 }

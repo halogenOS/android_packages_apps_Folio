@@ -15,6 +15,10 @@ import org.junit.Test
 
 class Mp4DurationsTest {
     private val aac = AudioPacketClock(SampleRate(48_000), samplesPerPacket = 1024, primingSamples = 2048)
+    private val unprimed = aac.copy(primingSamples = 0)
+    private val unprimedTrack = Mp4Track.Audio(MediaDuration(4_166_666), packets = 196, unprimed)
+    private val ftyp = box("ftyp", byteArrayOf(1, 2, 3, 4))
+    private val mdat = box("mdat", ByteArray(257) { it.toByte() })
 
     @Test
     fun presentationEndsChangeWithoutChangingCodedDurationPrimingOrPayload() {
@@ -64,11 +68,106 @@ class Mp4DurationsTest {
         }
     }
 
-    private fun fixture(wide: Boolean, packets: Int = 198, video: Boolean = false): ByteArray {
+    @Test
+    fun anUnprimedTrackAtTheEndOfTheFileGainsAnEditThatEndsItsPresentation() {
+        val before = ftyp + mdat + movie(packets = 196, edit = null)
+        withFile(before) { file ->
+            Mp4Durations.write(file, listOf(unprimedTrack))
+            assertArrayEquals(ftyp + mdat + presentedUnprimedMovie(), file.readBytes())
+        }
+    }
+
+    @Test
+    fun anUnprimedTrackGainsItsEditFromTheFreeSpaceAfterTheMovie() {
+        val after = presentedUnprimedMovie()
+        val added = after.size - movie(packets = 196, edit = null).size
+        for (spare in listOf(added, added + 8, added + 100)) {
+            val before = ftyp + movie(packets = 196, edit = null) + box("free", ByteArray(spare - 8)) + mdat
+            val remainder = if (spare == added) byteArrayOf() else box("free", ByteArray(spare - added - 8))
+            withFile(before) { file ->
+                Mp4Durations.write(file, listOf(unprimedTrack))
+                assertArrayEquals(ftyp + after + remainder + mdat, file.readBytes())
+            }
+        }
+    }
+
+    @Test
+    fun anUnprimedTrackWithoutRoomBeforeTheMediaMovesTheMovieToTheEnd() {
+        val after = presentedUnprimedMovie()
+        val added = after.size - movie(packets = 196, edit = null).size
+        for (spare in listOf(added - 1, added + 7)) {
+            val free = box("free", ByteArray(spare - 8))
+            val before = ftyp + movie(packets = 196, edit = null) + free + mdat
+            withFile(before) { file ->
+                Mp4Durations.write(file, listOf(unprimedTrack))
+                assertArrayEquals(ftyp + vacatedMovie() + free + mdat + after, file.readBytes())
+            }
+        }
+        withFile(ftyp + movie(packets = 196, edit = null) + mdat) { file ->
+            Mp4Durations.write(file, listOf(unprimedTrack))
+            assertArrayEquals(ftyp + vacatedMovie() + mdat + after, file.readBytes())
+        }
+    }
+
+    @Test
+    fun aMovieCannotMovePastMediaThatExtendsToTheEndOfTheFile() {
+        val openEnded = mdat.copyOf().also { ByteBuffer.wrap(it).putInt(0, 0) }
+        val before = ftyp + movie(packets = 196, edit = null) + openEnded
+        withFile(before) { file ->
+            assertThrows(IllegalStateException::class.java) { Mp4Durations.write(file, listOf(unprimedTrack)) }
+            assertArrayEquals(before, file.readBytes())
+        }
+    }
+
+    @Test
+    fun aPrimedTrackWithoutAnEditFailsBeforeAnyFieldIsWritten() {
+        val before = ftyp + mdat + movie(packets = 198, edit = null)
+        withFile(before) { file ->
+            assertThrows(IllegalStateException::class.java) {
+                Mp4Durations.write(file, listOf(Mp4Track.Audio(MediaDuration(4_166_666), packets = 198, aac)))
+            }
+            assertArrayEquals(before, file.readBytes())
+        }
+    }
+
+    @Test
+    fun aTrackWithTwoEditBoxesFailsBeforeAnyFieldIsWritten() {
+        val unprimedEdit = Edit(segment = 41_667, priming = 0)
+        val primed = ftyp + mdat + movie(packets = 198, primedEdit(packets = 198), editCopies = 2)
+        val unprimed = ftyp + mdat + movie(packets = 196, unprimedEdit, editCopies = 2)
+        val primedTrack = Mp4Track.Audio(MediaDuration(4_166_666), packets = 198, aac)
+        for ((before, track) in listOf(primed to primedTrack, unprimed to unprimedTrack)) {
+            withFile(before) { file ->
+                assertThrows(IllegalStateException::class.java) { Mp4Durations.write(file, listOf(track)) }
+                assertArrayEquals(before, file.readBytes())
+            }
+        }
+    }
+
+    private class Edit(val segment: Long, val priming: Long)
+
+    private fun presentedUnprimedMovie() =
+        movie(packets = 196, edit = Edit(segment = 41_667, priming = 0), presentation = 41_667)
+
+    private fun vacatedMovie() = movie(packets = 196, edit = null).also { "free".toByteArray().copyInto(it, 4) }
+
+    private fun primedEdit(packets: Int) = Edit(segment = (packets * 1024L - 2048) * 10_000 / 48_000, priming = 2048)
+
+    private fun fixture(wide: Boolean, packets: Int = 198, video: Boolean = false): ByteArray =
+        ftyp + mdat + movie(packets, primedEdit(packets), wide = wide, video = video)
+
+    private fun movie(
+        packets: Int,
+        edit: Edit?,
+        wide: Boolean = false,
+        video: Boolean = false,
+        presentation: Long? = null,
+        editCopies: Int = 1,
+    ): ByteArray {
         val samples = packets * 1024L
         val codedTicks = (samples * 10_000 + 24_000) / 48_000
-        val movie = box("mvhd", duration(wide, 10_000, if (video) 58_000 else codedTicks))
-        val audioHeader = box("tkhd", trackHeader(wide, if (video) 2 else 1, codedTicks))
+        val movie = box("mvhd", duration(wide, 10_000, if (video) 58_000 else presentation ?: codedTicks))
+        val audioHeader = box("tkhd", trackHeader(wide, if (video) 2 else 1, presentation ?: codedTicks))
         val decodingTimes = bytes {
             writeInt(0)
             writeInt(1)
@@ -80,33 +179,33 @@ class Mp4DurationsTest {
             box("mdhd", duration(wide, 48_000, samples)) + handler("soun") +
                 box("minf", box("stbl", box("stts", decodingTimes))),
         )
-        val edits = box(
-            "edts",
+        val edits = edit?.let {
             box(
-                "elst",
-                bytes {
-                    writeInt(if (wide) 0x01000000 else 0)
-                    writeInt(1)
-                    val end = (samples - 2048) * 10_000 / 48_000
-                    if (wide) {
-                        writeLong(end)
-                        writeLong(2048)
-                    } else {
-                        writeInt(end.toInt())
-                        writeInt(2048)
-                    }
-                    writeInt(0x00010000)
-                },
-            ),
-        )
+                "edts",
+                box(
+                    "elst",
+                    bytes {
+                        writeInt(if (wide) 0x01000000 else 0)
+                        writeInt(1)
+                        if (wide) {
+                            writeLong(edit.segment)
+                            writeLong(edit.priming)
+                        } else {
+                            writeInt(edit.segment.toInt())
+                            writeInt(edit.priming.toInt())
+                        }
+                        writeInt(0x00010000)
+                    },
+                ),
+            )
+        } ?: byteArrayOf()
         val videoTrack = if (video) {
             box("trak", box("tkhd", trackHeader(wide, 1, 58_000)) + box("mdia", handler("vide")))
         } else {
             byteArrayOf()
         }
-        return box("ftyp", byteArrayOf(1, 2, 3, 4)) +
-            box("mdat", ByteArray(257) { it.toByte() }) +
-            box("moov", movie + videoTrack + box("trak", audioHeader + edits + media))
+        val trackEdits = List(editCopies) { edits }.fold(byteArrayOf(), ByteArray::plus)
+        return box("moov", movie + videoTrack + box("trak", audioHeader + trackEdits + media))
     }
 
     private fun handler(kind: String) = box(

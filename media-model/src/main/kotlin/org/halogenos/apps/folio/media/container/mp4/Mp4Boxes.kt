@@ -18,6 +18,10 @@ internal enum class BoxType(val code: String) {
     DECODING_TIMES("stts"),
     EDITS("edts"),
     EDIT_LIST("elst"),
+    FREE("free"),
+    ;
+
+    val bytes: ByteArray get() = code.toByteArray(Charsets.US_ASCII)
 }
 
 internal enum class HandlerKind(val code: String) {
@@ -25,7 +29,11 @@ internal enum class HandlerKind(val code: String) {
     SOUND("soun"),
 }
 
-internal class Box(val code: String, val body: Long, val end: Long) {
+internal class Box(val code: String, val start: Long, val body: Long, val end: Long) {
+    val size: Long get() = end - start
+
+    val large: Boolean get() = body - start == Mp4Reader.LARGE_HEADER.toLong()
+
     fun at(relative: Int, bytes: Int): Long {
         val offset = Math.addExact(body, relative.toLong())
         check(Math.addExact(offset, bytes.toLong()) <= end) { "Truncated MP4 box $code" }
@@ -75,7 +83,7 @@ internal class Mp4Reader(private val input: RandomAccessFile) {
                 else -> size
             }
             check(length >= header && length <= end - position) { "Invalid MP4 box size" }
-            add(Box(code, position + header, position + length))
+            add(Box(code, position, position + header, position + length))
             position += length
         }
     }
@@ -116,18 +124,28 @@ internal class Mp4Reader(private val input: RandomAccessFile) {
         if (change.field.wide) input.writeLong(change.value) else input.writeInt(change.value.toInt())
     }
 
+    fun read(box: Box): ByteArray {
+        input.seek(box.start)
+        return ByteArray(Math.toIntExact(box.size)).also(input::readFully)
+    }
+
+    fun write(position: Long, bytes: ByteArray) {
+        input.seek(position)
+        input.write(bytes)
+    }
+
     private fun long(position: Long): Long {
         input.seek(position)
         return input.readLong()
     }
 
-    private companion object {
+    companion object {
         const val SIZE_BYTES = 4
         const val COMPACT_HEADER = 8
         const val LARGE_HEADER = 16
-        const val TO_END_SIZE = 0L
-        const val LARGE_SIZE = 1L
-        const val HANDLER_TYPE = 8
         const val UNSIGNED_INT = 0xffffffffL
+        private const val TO_END_SIZE = 0L
+        private const val LARGE_SIZE = 1L
+        private const val HANDLER_TYPE = 8
     }
 }

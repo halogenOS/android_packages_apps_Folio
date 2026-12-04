@@ -20,6 +20,7 @@ import kotlinx.coroutines.withContext
 
 enum class CodecPriority(private val rank: Int, val exclusive: Boolean, val waits: Boolean) {
     EXPORT(rank = 3, exclusive = false, waits = true),
+    EXPORT_PROBE(rank = 3, exclusive = false, waits = false),
     PREVIEW(rank = 2, exclusive = false, waits = false),
     BACKGROUND(rank = 1, exclusive = true, waits = true),
     SPARE(rank = 0, exclusive = false, waits = false),

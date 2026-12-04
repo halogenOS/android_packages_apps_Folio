@@ -7,6 +7,7 @@ import android.media.AudioFormat
 import android.media.MediaFormat
 import org.halogenos.apps.folio.dsp.audio.ChannelCount
 import org.halogenos.apps.folio.dsp.audio.SampleRate
+import org.halogenos.apps.folio.media.decode.intOrNull
 
 class UnsupportedPcmEncoding(val androidEncoding: Int) :
     IllegalStateException("The decoder writes PCM in the encoding $androidEncoding")
@@ -19,6 +20,8 @@ internal val PcmEncoding.androidEncoding: Int
         PcmEncoding.SIGNED_32 -> AudioFormat.ENCODING_PCM_32BIT
         PcmEncoding.FLOAT_32 -> AudioFormat.ENCODING_PCM_FLOAT
     }
+
+val MediaFormat.encoderDelayFrames: Long? get() = intOrNull(MediaFormat.KEY_ENCODER_DELAY)?.toLong()
 
 internal val PcmFormat.androidChannelMask: Int get() = channelMask ?: AudioFormat.CHANNEL_INVALID
 

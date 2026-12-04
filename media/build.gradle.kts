@@ -21,6 +21,7 @@ dependencies {
     api(project(":gpu"))
     api(libs.kotlinx.coroutines.core)
     implementation(project(":logging"))
+    testImplementation(libs.junit)
     androidTestImplementation(project(":fixtures"))
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.test.runner)

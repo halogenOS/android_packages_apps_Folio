@@ -18,6 +18,7 @@ import org.halogenos.apps.folio.engine.export.plan.ExpectedTrack
 import org.halogenos.apps.folio.engine.export.progress.ExportMeter
 import org.halogenos.apps.folio.engine.export.progress.ExportStage
 import org.halogenos.apps.folio.engine.export.progress.ExportStageSpan
+import org.halogenos.apps.folio.media.audio.encoderDelayFrames
 import org.halogenos.apps.folio.media.container.mp4.MuxerClock
 import org.halogenos.apps.folio.media.decode.CodecBudget
 import org.halogenos.apps.folio.media.decode.FileTrack
@@ -30,8 +31,6 @@ import org.halogenos.apps.folio.media.decode.trackFormat
 import org.halogenos.apps.folio.media.remux.RemuxValidation
 import org.halogenos.apps.folio.media.remux.timing.RemuxProofPlan
 
-private const val MUXER_MOVIE_TICK_US = 1_000L
-
 enum class ResultDeviation(val message: String) {
     COPY_CHANGED("The copied result differs from its source"),
     TRACK_COUNT("The result holds another count of tracks than planned"),
@@ -41,6 +40,7 @@ enum class ResultDeviation(val message: String) {
     FRAME_TIMES("The result moved video frames from their planned times"),
     DURATION("The result declares another track duration than planned"),
     AUDIO_FORMAT("The result holds audio of another rate or channel count than encoded"),
+    AUDIO_PRIMING("The result skips another count of leading audio samples than the encoder primed"),
 }
 
 class ResultMismatch(val deviation: ResultDeviation) : IllegalStateException(deviation.message)
@@ -125,12 +125,15 @@ internal class ResultValidator(
         val sameFormat = listOf(MediaFormat.KEY_SAMPLE_RATE, MediaFormat.KEY_CHANNEL_COUNT)
             .all { track.format.getInteger(it) == encoded.getInteger(it) }
         if (!sameFormat) throw ResultMismatch(ResultDeviation.AUDIO_FORMAT)
+        if (track.format.encoderDelayFrames != staged.muxed.clock.primingSamples) {
+            throw ResultMismatch(ResultDeviation.AUDIO_PRIMING)
+        }
         checkDuration(track.format, staged.muxed.end)
     }
 
     private fun checkDuration(format: MediaFormat, planned: MediaDuration) {
         val declared = format.getLong(MediaFormat.KEY_DURATION)
-        if (abs(declared - planned.us) > MUXER_MOVIE_TICK_US) throw ResultMismatch(ResultDeviation.DURATION)
+        if (abs(declared - planned.us) > MuxerClock.MOVIE_TICK_US) throw ResultMismatch(ResultDeviation.DURATION)
     }
 
     private suspend fun readResult(result: File): List<FileTrack> {

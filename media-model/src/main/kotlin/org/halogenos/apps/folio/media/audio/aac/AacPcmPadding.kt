@@ -31,13 +31,14 @@ class AacPcmPadding(private val channels: ChannelCount) {
         }
     }
 
-    fun padding(): ShortArray {
+    fun padding(queuedFrames: Long): ShortArray {
         val channels = channels.value
         check(written > 0 && written % channels == 0L) { "Padding reflects whole frames of written PCM" }
         val frames = written / channels
-        val count = ((packetFrames - frames % packetFrames) % packetFrames).toInt()
+        require(queuedFrames >= frames) { "Padding extends $frames written frames, it cannot end at $queuedFrames" }
+        val count = Math.toIntExact(queuedFrames - frames)
         val available = minOf(frames, packetFrames.toLong()).toInt()
-        return ShortArray(count * channels) { index ->
+        return ShortArray(Math.multiplyExact(count, channels)) { index ->
             val phase = (index / channels) % (2 * available)
             val back = if (phase < available) phase else 2 * available - phase - 1
             val source = written - (back + 1L) * channels + index % channels

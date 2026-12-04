@@ -8,6 +8,7 @@ import org.halogenos.apps.folio.core.video.MediaDuration
 
 object MuxerClock {
     const val CONTAINER_TOLERANCE_US = 100L
+    const val MOVIE_TICK_US = 1_000L
     private const val MPEG4_WRITER_INTERVAL_FUDGE_US = 100L
 
     fun stores(storedUs: Long, nominalUs: Long, modelledUs: Long): Boolean =

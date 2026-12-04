@@ -178,6 +178,7 @@ class AndroidResultRenderer(
                 plan.timeline,
                 checkNotNull(plan.audio) { "A result audio track renders the audio of the plan" },
                 rates,
+                codecs.budget,
                 metadata = index?.let(prepared.formats::get),
                 spool,
                 written,
