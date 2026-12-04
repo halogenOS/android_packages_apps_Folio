@@ -100,8 +100,8 @@ class FrameModuleTest {
             flipHorizontal = true,
             flipVertical = true,
             straighten = 500,
-            perspectiveHorizontal = -3_000,
-            perspectiveVertical = 2_000,
+            perspectiveHorizontal = -2_000,
+            perspectiveVertical = -3_000,
         )
         assertEquals(turned, shaped.turned())
     }

@@ -50,11 +50,30 @@ data class GeometryState(
             CropAdjustment.HORIZONTAL -> copy(perspectiveHorizontal = value)
         }
 
-    fun turned(): GeometryState = copy(rotation = rotation + Rotation.DEGREES_90).withoutCrop()
+    fun turned(): GeometryState =
+        copy(
+            rotation = rotation + if (mirrored) Rotation.DEGREES_270 else Rotation.DEGREES_90,
+            perspectiveHorizontal = -perspectiveVertical,
+            perspectiveVertical = perspectiveHorizontal,
+        ).withoutCrop()
 
-    fun flippedHorizontally(): GeometryState = copy(flipHorizontal = !flipHorizontal)
+    fun flippedHorizontally(): GeometryState =
+        copy(
+            flipHorizontal = !flipHorizontal,
+            straighten = -straighten,
+            perspectiveHorizontal = -perspectiveHorizontal,
+            crop = crop.mirroredHorizontally(),
+        )
 
-    fun flippedVertically(): GeometryState = copy(flipVertical = !flipVertical)
+    fun flippedVertically(): GeometryState =
+        copy(
+            flipVertical = !flipVertical,
+            straighten = -straighten,
+            perspectiveVertical = -perspectiveVertical,
+            crop = crop.mirroredVertically(),
+        )
+
+    private val mirrored: Boolean get() = flipHorizontal != flipVertical
 
     fun withCrop(region: CropRegion): GeometryState = withCrop(region, cropAspect)
 

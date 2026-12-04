@@ -16,6 +16,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import java.time.Instant
 import java.util.UUID
+import kotlin.time.Duration
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.halogenos.apps.folio.core.library.AccessRequest
 import org.halogenos.apps.folio.core.media.CaptureDates
@@ -54,6 +55,24 @@ fun testPhoto(index: Int, name: String, size: PixelSize? = null): MediaItem {
         bytes = 1,
         pixels = size,
         duration = null,
+        favorite = false,
+        trashed = false,
+        expires = null,
+    )
+}
+
+fun testVideo(index: Int, name: String, duration: Duration): MediaItem {
+    val taken = Instant.ofEpochSecond(index.toLong())
+    return MediaItem(
+        key = MediaKey("external_primary", MediaKind.VIDEO, MediaRow(index + 1L)),
+        name = name,
+        type = MimeType("video/mp4"),
+        album = null,
+        relativePath = "Movies/",
+        dates = CaptureDates(taken = taken, added = null, modified = taken),
+        bytes = 1,
+        pixels = null,
+        duration = duration,
         favorite = false,
         trashed = false,
         expires = null,

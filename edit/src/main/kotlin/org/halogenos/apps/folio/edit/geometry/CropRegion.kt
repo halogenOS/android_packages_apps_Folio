@@ -37,6 +37,10 @@ data class CropRegion(
 
     val full: Boolean get() = this == FULL
 
+    fun mirroredHorizontally(): CropRegion = copy(left = FIXED_POINT_UNIT - right, right = FIXED_POINT_UNIT - left)
+
+    fun mirroredVertically(): CropRegion = copy(top = FIXED_POINT_UNIT - bottom, bottom = FIXED_POINT_UNIT - top)
+
     fun move(dx: Int, dy: Int): CropRegion {
         val x = dx.coerceIn(-left, FIXED_POINT_UNIT - right)
         val y = dy.coerceIn(-top, FIXED_POINT_UNIT - bottom)

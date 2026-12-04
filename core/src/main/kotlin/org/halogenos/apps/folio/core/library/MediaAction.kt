@@ -7,6 +7,7 @@ import kotlinx.serialization.Serializable
 import org.halogenos.apps.folio.core.media.MediaFile
 import org.halogenos.apps.folio.core.media.MediaItem
 import org.halogenos.apps.folio.core.media.MediaKey
+import org.halogenos.apps.folio.core.media.MediaKind
 
 enum class MediaAction(val asksBeforeRunning: Boolean) {
     FAVORITE(asksBeforeRunning = false),
@@ -32,6 +33,12 @@ enum class MediaAction(val asksBeforeRunning: Boolean) {
 }
 
 fun sharable(files: Collection<MediaFile>): Boolean = files.none { it.libraryItem?.trashed == true }
+
+fun editable(file: MediaFile): Boolean =
+    when (file.kind) {
+        MediaKind.IMAGE -> true
+        MediaKind.VIDEO -> file.libraryItem != null
+    }
 
 data class ActionRequest(val action: MediaAction, val keys: List<MediaKey>) {
     init {

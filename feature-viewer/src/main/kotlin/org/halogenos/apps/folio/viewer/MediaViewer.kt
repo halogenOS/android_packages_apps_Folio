@@ -46,6 +46,7 @@ import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.halogenos.apps.folio.core.library.ViewerContent
+import org.halogenos.apps.folio.core.library.editable
 import org.halogenos.apps.folio.core.media.MediaFile
 import org.halogenos.apps.folio.core.media.MediaKind
 import org.halogenos.apps.folio.core.media.PixelSize
@@ -295,7 +296,7 @@ private fun buttonsFor(
     val previous = stepButton(PageStep.PREVIOUS, AppIcon.PREVIOUS, R.string.previous)
     val next = stepButton(PageStep.NEXT, AppIcon.NEXT, R.string.next)
     val edit = ChromeButton(AppIcon.EDIT, R.string.edit) { requests.onEdit(pages.shown) }
-        .takeIf { pages.shown.kind == MediaKind.IMAGE }
+        .takeIf { editable(pages.shown) }
     val commands = MediaCommand.availableFor(listOf(pages.shown)).map { command ->
         ChromeButton(
             command.icon,
