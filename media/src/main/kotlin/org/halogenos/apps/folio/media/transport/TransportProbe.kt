@@ -29,6 +29,7 @@ import org.halogenos.apps.folio.logging.warn
 import org.halogenos.apps.folio.media.codec.colorDescription
 import org.halogenos.apps.folio.media.codec.isPermanentCodecFailure
 import org.halogenos.apps.folio.media.decode.DecoderOutput
+import org.halogenos.apps.folio.media.decode.NoUsableDecoder
 import org.halogenos.apps.folio.media.decode.RetainedFrame
 import org.halogenos.apps.folio.media.decode.compare.SampleDifference
 import org.halogenos.apps.folio.media.decode.compare.SampleDifferences
@@ -50,6 +51,7 @@ val Exception.probeOutcome: ProbeOutcome?
         is EncoderCandidateFailure.NotStarted -> ProbeOutcome.UNDECIDED
         is MediaCodec.CodecException ->
             if (isPermanentCodecFailure) ProbeOutcome.REJECTED else ProbeOutcome.UNDECIDED
+        is NoUsableDecoder -> ProbeOutcome.UNDECIDED
         else -> null
     }
 

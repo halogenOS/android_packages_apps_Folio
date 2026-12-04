@@ -35,12 +35,18 @@ internal sealed interface PreviewInputChoice {
 }
 
 internal class PreviewInputPolicy(private val probes: ProbedTransports) {
-    suspend fun select(video: TrackFormat.Video, decoder: DeviceDecoder, pixelIdentity: Boolean): InputTransport =
+    suspend fun select(
+        video: TrackFormat.Video,
+        decoder: DeviceDecoder,
+        pixelIdentity: Boolean,
+        planesReadable: Boolean,
+    ): InputTransport =
         when {
             pixelIdentity -> InputTransport.OES
             video.layout != DecodedLayout.SDR_EIGHT_BIT_420 &&
                 (video.layout == DecodedLayout.TEN_BIT_420 || video.hdr) -> InputTransport.OES
             !video.color.dataspaceRepresentable -> InputTransport.PLANE
+            !planesReadable -> InputTransport.OES
             probes.acceptedFor(decoder, video.color).oesInput -> InputTransport.OES
             else -> InputTransport.PLANE
         }
@@ -53,11 +59,17 @@ internal class PreviewInputSelector(
 ) {
     private val policy = PreviewInputPolicy(probes)
     private val chosen = mutableMapOf<Boolean, PreviewInputChoice>()
+    private var planesReadable = true
+
+    fun stopReadingPlanes() {
+        planesReadable = false
+        chosen.clear()
+    }
 
     suspend fun choose(graph: VideoGraphSpec): PreviewInputChoice {
         val pixelIdentity = graph.pixelIdentity
         chosen[pixelIdentity]?.let { return it }
-        val choice = when (policy.select(video, decoder, pixelIdentity)) {
+        val choice = when (policy.select(video, decoder, pixelIdentity, planesReadable)) {
             InputTransport.OES -> PreviewInputChoice.External
             InputTransport.PLANE ->
                 PreviewInputChoice.Planes(video.size, video.color.yuvEncoding(video.height), video.rotation)

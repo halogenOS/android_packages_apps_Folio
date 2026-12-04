@@ -30,8 +30,10 @@ import org.halogenos.apps.folio.engine.preview.playback.FrameWait
 import org.halogenos.apps.folio.engine.preview.timeline.PreviewPlan
 import org.halogenos.apps.folio.gpu.graph.FrameTime
 import org.halogenos.apps.folio.gpu.precisionFor
+import org.halogenos.apps.folio.logging.warn
 import org.halogenos.apps.folio.media.decode.CodecBudget
 import org.halogenos.apps.folio.media.decode.CodecPriority
+import org.halogenos.apps.folio.media.decode.DecodeFailure
 
 internal enum class Showing {
     SHOWN,
@@ -261,8 +263,15 @@ internal class VideoLane(
         keyframeFirst: Boolean,
         valid: () -> Boolean,
     ): LaneDecode.Decoded = withContext(Dispatchers.IO) {
-        LaneDecode(lane, sessions, index, ::shownAt, ::passes).run(from, to, target, keyframeFirst) {
-            valid() && scope.isActive
+        val decode = LaneDecode(lane, sessions, index, ::shownAt, ::passes)
+        val running = { valid() && scope.isActive }
+        try {
+            decode.run(from, to, target, keyframeFirst, running)
+        } catch (unreadable: DecodeFailure.WithoutImage) {
+            warn("Decoding on through the external sampler", unreadable)
+            selector.stopReadingPlanes()
+            prepareInput()
+            decode.run(from, to, target, keyframeFirst, running)
         }
     }
 

@@ -34,9 +34,10 @@ enum class RemuxDeviation(val message: String) {
     PROOF_START_UNREADABLE("A proof cannot read its planned first sample"),
     PROOF_OMITTED_FRAME("A proof decode omitted an expected frame"),
     SPAN_NEEDS_CONTEXT("A span does not decode cleanly from its first sample"),
+    PROOF_FRAMES_UNREADABLE("No decoder gives readable images of the frames a proof compares"),
 }
 
-class RemuxFailure(val deviation: RemuxDeviation) : Exception(deviation.message)
+class RemuxFailure(val deviation: RemuxDeviation, cause: Exception? = null) : Exception(deviation.message, cause)
 
 class SampleRemuxer(
     private val context: Context,

@@ -123,7 +123,7 @@ class OutputFrameDecoder private constructor(
     suspend fun <R> readImage(frame: DecodedFrame, read: (Image) -> R): R = withContext(inbox.dispatcher) {
         reportingCodecFailures {
             try {
-                checkNotNull(codec.getOutputImage(frame.buffer)) { "The decoder gave no image" }.use(read)
+                (codec.getOutputImage(frame.buffer) ?: throw DecodeFailure.WithoutImage(decoder)).use(read)
             } finally {
                 codec.releaseOutputBuffer(frame.buffer, false)
             }

@@ -17,6 +17,11 @@ import org.halogenos.apps.folio.media.codec.CodecInbox
 import org.halogenos.apps.folio.media.codec.openWithOperatingRate
 import org.halogenos.apps.folio.media.codec.rejectsConfiguration
 import org.halogenos.apps.folio.media.codec.withOperatingRate
+import org.halogenos.apps.folio.media.decode.DecodeFailure
+import org.halogenos.apps.folio.media.decode.DeviceDecoder
+import org.halogenos.apps.folio.media.decode.DeviceFrameCodecs
+import org.halogenos.apps.folio.media.decode.asStartFailure
+import org.halogenos.apps.folio.media.decode.decoderTrial
 import org.halogenos.apps.folio.media.encode.EncodedSample
 import org.halogenos.apps.folio.media.encode.EncodedSampleSink
 
@@ -42,9 +47,19 @@ class ProbeSamples : EncodedSampleSink {
                 setInteger(MediaFormat.KEY_COLOR_FORMAT, CodecCapabilities.COLOR_FormatYUV420Flexible)
                 setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, samples.maxOf { it.bytes.size })
             }
-            CodecInbox("probe-decoder").use { inbox ->
-                val codec = openWithOperatingRate(
-                    create = { MediaCodec.createDecoderByType(checkNotNull(input.getString(MediaFormat.KEY_MIME))) },
+            decoderTrial(input).firstUsable { decoder -> decodeOn(decoder, input, size, operatingRateRetried) }
+        }
+
+    private suspend fun decodeOn(
+        decoder: DeviceDecoder,
+        input: MediaFormat,
+        size: PixelSize,
+        operatingRateRetried: () -> Unit,
+    ): List<YuvPlanes> =
+        CodecInbox("probe-decoder").use { inbox ->
+            val codec = try {
+                openWithOperatingRate(
+                    create = { DeviceFrameCodecs.create(decoder) },
                     configure = { operatingRate ->
                         setCallback(inbox.callback, inbox.handler)
                         configure(input.withOperatingRate(operatingRate), null, null, 0)
@@ -54,15 +69,22 @@ class ProbeSamples : EncodedSampleSink {
                     retried = operatingRateRetried,
                     rejectsConfiguration = RuntimeException::rejectsConfiguration,
                 )
-                try {
-                    decodeWith(codec, inbox, size)
-                } finally {
-                    codec.release()
-                }
+            } catch (failure: RuntimeException) {
+                throw if (failure.rejectsConfiguration) failure.asStartFailure() else failure
+            }
+            try {
+                decodeWith(codec, decoder, inbox, size)
+            } finally {
+                codec.release()
             }
         }
 
-    private suspend fun decodeWith(codec: MediaCodec, inbox: CodecInbox, size: PixelSize): List<YuvPlanes> {
+    private suspend fun decodeWith(
+        codec: MediaCodec,
+        decoder: DeviceDecoder,
+        inbox: CodecInbox,
+        size: PixelSize,
+    ): List<YuvPlanes> {
         val pending = ArrayDeque(samples)
         var inputEnded = false
         val decoded = mutableListOf<YuvPlanes>()
@@ -84,7 +106,7 @@ class ProbeSamples : EncodedSampleSink {
                 is CodecEvent.Output -> {
                     try {
                         if (event.payload) {
-                            val image = checkNotNull(codec.getOutputImage(event.index)) { "The decoder gave no image" }
+                            val image = codec.getOutputImage(event.index) ?: throw DecodeFailure.WithoutImage(decoder)
                             decoded += image.use { YuvPlanes(size).apply { copyFrom(it) } }
                         }
                     } finally {

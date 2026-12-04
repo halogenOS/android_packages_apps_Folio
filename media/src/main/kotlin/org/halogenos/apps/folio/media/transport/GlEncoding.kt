@@ -6,6 +6,7 @@ package org.halogenos.apps.folio.media.transport
 import org.halogenos.apps.folio.core.media.PixelSize
 import org.halogenos.apps.folio.edit.output.EncoderInput
 import org.halogenos.apps.folio.edit.video.DecodedLayout
+import org.halogenos.apps.folio.edit.video.TrackFormat
 import org.halogenos.apps.folio.gpu.OutputTransport
 import org.halogenos.apps.folio.gpu.TransportChain
 import org.halogenos.apps.folio.gpu.WorkingFormat
@@ -21,6 +22,8 @@ import org.halogenos.apps.folio.media.encode.VideoTrackJob
 import org.halogenos.apps.folio.media.encode.encodeWithFirstUsable
 import org.halogenos.apps.folio.media.encode.walk
 
+val TrackFormat.Video.entersGlAsPlanes: Boolean get() = layout == DecodedLayout.SDR_EIGHT_BIT_420
+
 suspend fun VideoTrackJob.encodeThroughGl(gl: GlExport, source: PixelSize, events: GlEncodeEvents): GlCodecRun {
     val capabilities = gl.capabilities()
     val frame = video.geometry.frame
@@ -30,7 +33,7 @@ suspend fun VideoTrackJob.encodeThroughGl(gl: GlExport, source: PixelSize, event
     val color = content.colorDescription
     val outputColor = video.outputColor(color)
     val sourceFormat = content.videoFormat()
-    val externalOnly = sourceFormat.layout != DecodedLayout.SDR_EIGHT_BIT_420
+    val externalOnly = !sourceFormat.entersGlAsPlanes || decoding.imageDecoder == null
     if (externalOnly && !color.dataspaceRepresentable) {
         throw GlContentUnsupported(GlContentRefusal.UNREPRESENTABLE_COLOR)
     }

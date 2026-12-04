@@ -43,6 +43,27 @@ class PreviewInputTest {
     }
 
     @Test
+    fun onceTheDecoderGivesNoReadablePlanesEffectsEnterThroughTheExternalSampler() = runBlocking {
+        val selector = PreviewInputSelector(video(ColorStandard.BT709), decoder, SwitchedProbes(oesInput = false))
+        assertEquals(InputTransport.PLANE, selector.choose(graph(effects())).transport)
+
+        selector.stopReadingPlanes()
+
+        assertEquals(InputTransport.OES, selector.choose(graph(effects())).transport)
+        assertEquals(InputTransport.OES, selector.choose(graph()).transport)
+    }
+
+    @Test
+    fun aColourThePlatformCannotDescribeStaysInPlanesEvenWithoutReadablePlanes() = runBlocking {
+        val selector = PreviewInputSelector(video(ColorStandard.UNSPECIFIED), decoder, SwitchedProbes(oesInput = true))
+
+        selector.stopReadingPlanes()
+
+        assertEquals(InputTransport.PLANE, selector.choose(graph(effects())).transport)
+        assertEquals(InputTransport.OES, selector.choose(graph()).transport)
+    }
+
+    @Test
     fun aColourThePlatformCannotDescribeEntersAsPlanesInItsOwnEncoding() = runBlocking {
         val probes = SwitchedProbes(oesInput = true)
         val unnamed = video(ColorStandard.UNSPECIFIED)

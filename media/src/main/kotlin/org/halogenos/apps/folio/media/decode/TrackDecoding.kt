@@ -60,15 +60,21 @@ suspend fun <T> CodecBudget.decoding(
     return decoder.use { it.block() }
 }
 
-suspend fun OutputFrameDecoder.firstFrameFormat(source: MediaFormat, show: Boolean = false): MediaFormat {
+private suspend fun OutputFrameDecoder.firstFrameFormat(source: MediaFormat, output: DecoderOutput): MediaFormat {
     val frame = next { true } ?: throw DecodeFailure.EndedBeforeFrame()
-    try {
-        val decoded = outputFormat(frame).visible()
-        source.checkDecodedContent(decoded)
-        return source.withDecodedContent(decoded)
-    } finally {
-        if (show) render(frame) else drop(frame)
+    val decoded = try {
+        outputFormat(frame).visible()
+    } catch (failure: Throwable) {
+        drop(frame)
+        throw failure
     }
+    when (output) {
+        is DecoderOutput.Rendered -> render(frame)
+        DecoderOutput.Images -> readImage(frame) {}
+        DecoderOutput.Buffers -> drop(frame)
+    }
+    source.checkDecodedContent(decoded)
+    return source.withDecodedContent(decoded)
 }
 
 suspend fun CodecBudget.probeDecoder(
@@ -77,29 +83,42 @@ suspend fun CodecBudget.probeDecoder(
     track: FileTrack,
     mode: ProbeOutput,
 ): DecoderProbe {
-    val trial = CandidateTrial(decoderCandidates(track), ::rejectsCandidate, ::NoUsableDecoder)
+    val trial = decoderTrial(track.decoderInput)
     return mode.withOutput { output ->
         trial.firstUsable { candidate ->
             decoding(context, source, track, output, candidate) {
-                DecoderProbe(firstFrameFormat(track.format, show = output is DecoderOutput.Rendered), candidate)
+                DecoderProbe(firstFrameFormat(track.format, output), candidate)
             }
         }
     }
 }
 
-private suspend fun decoderCandidates(track: FileTrack): List<DeviceDecoder> = withContext(Dispatchers.IO) {
-    val preferred = DeviceFrameCodecs.decoderFor(track.decoderInput)
+suspend fun CodecBudget.decoderGivingImages(context: Context, source: Uri, track: FileTrack): DeviceDecoder =
+    decoderTrial(track.decoderInput).firstUsable { candidate ->
+        decoding(context, source, track, DecoderOutput.Images, candidate) {
+            val frame = next { true } ?: throw DecodeFailure.EndedBeforeFrame()
+            readImage(frame) {}
+            candidate
+        }
+    }
+
+internal suspend fun decoderTrial(input: MediaFormat): CandidateTrial<DeviceDecoder> =
+    CandidateTrial(decoderCandidates(input), ::rejectsCandidate, ::NoUsableDecoder)
+
+private suspend fun decoderCandidates(input: MediaFormat): List<DeviceDecoder> = withContext(Dispatchers.IO) {
+    val mime = checkNotNull(input.getString(MediaFormat.KEY_MIME)) { "The decoder input names no MIME type" }
+    val preferred = DeviceFrameCodecs.decoderFor(input)
     val listed = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos
         .filter { info -> !info.isEncoder && !info.isAlias }
         .mapNotNull { info ->
-            val type = info.supportedTypes.firstOrNull { it.equals(track.mime, ignoreCase = true) }
+            val type = info.supportedTypes.firstOrNull { it.equals(mime, ignoreCase = true) }
             type?.let { DeviceDecoder(info.name, info.getCapabilitiesForType(it).maxSupportedInstances) }
         }
     (listOfNotNull(preferred) + listed).distinctBy(DeviceDecoder::name)
 }
 
 private fun rejectsCandidate(failure: Exception): Boolean = when (failure) {
-    is DecodeFailure.Refused -> true
+    is DecodeFailure.Refused, is DecodeFailure.WithoutImage -> true
     is DecodeFailure.CodecFailed -> failure.cause?.isPermanentCodecFailure == true
     else -> false
 }

@@ -4,6 +4,7 @@
 package org.halogenos.apps.folio.media.transport
 
 import org.halogenos.apps.folio.gpu.GlFailure
+import org.halogenos.apps.folio.media.decode.NoUsableDecoder
 import org.halogenos.apps.folio.media.encode.EncoderCandidateFailure
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -29,5 +30,10 @@ class ProbeOutcomeTest {
         rejecting.forEach { assertEquals("$it", ProbeOutcome.REJECTED, it.probeOutcome) }
         undecided.forEach { assertEquals("$it", ProbeOutcome.UNDECIDED, it.probeOutcome) }
         assertNull(IllegalStateException("the decoder changed the frame order").probeOutcome)
+    }
+
+    @Test
+    fun aProbeEncodeThatNoDecoderGivesImagesOfDecidesNothing() {
+        assertEquals(ProbeOutcome.UNDECIDED, NoUsableDecoder().probeOutcome)
     }
 }

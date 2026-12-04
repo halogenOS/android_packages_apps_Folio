@@ -35,6 +35,12 @@ sealed class DecodeFailure(message: String?, cause: Exception?, override val fai
 
     class Refused(cause: Exception) : CodecUnavailable(message = null, cause, FailureClass.UNSUPPORTED_CONTENT)
 
+    class WithoutImage(decoder: DeviceDecoder) : CodecUnavailable(
+        "${decoder.name} gives no readable image of its frames",
+        cause = null,
+        FailureClass.ENCODER,
+    )
+
     sealed class Scarce(message: String?, cause: Exception?) :
         CodecUnavailable(message, cause, FailureClass.INTERRUPTED)
 

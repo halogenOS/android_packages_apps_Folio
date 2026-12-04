@@ -14,11 +14,14 @@ import org.halogenos.apps.folio.engine.export.progress.ExportStage
 import org.halogenos.apps.folio.engine.export.progress.ExportStageSpan
 import org.halogenos.apps.folio.engine.export.progress.ExportStageTotals
 import org.halogenos.apps.folio.engine.export.progress.ExportWorkload
+import org.halogenos.apps.folio.logging.warn
 import org.halogenos.apps.folio.media.container.MuxedTrack
 import org.halogenos.apps.folio.media.container.PacketSpool
 import org.halogenos.apps.folio.media.decode.DecoderChoice
 import org.halogenos.apps.folio.media.decode.DecoderProbe
+import org.halogenos.apps.folio.media.decode.DeviceDecoder
 import org.halogenos.apps.folio.media.decode.FileTrack
+import org.halogenos.apps.folio.media.decode.NoUsableDecoder
 import org.halogenos.apps.folio.media.decode.PlannedDecoding
 import org.halogenos.apps.folio.media.decode.ProbeOutput
 import org.halogenos.apps.folio.media.decode.plan.DecodeMismatch
@@ -32,6 +35,7 @@ import org.halogenos.apps.folio.media.remux.RemuxFailure
 import org.halogenos.apps.folio.media.remux.SampleRemuxer
 import org.halogenos.apps.folio.media.transport.GlEncodeEvents
 import org.halogenos.apps.folio.media.transport.encodeThroughGl
+import org.halogenos.apps.folio.media.transport.entersGlAsPlanes
 
 internal class VideoTrackStaging(
     private val export: ExportTrackContext,
@@ -65,12 +69,27 @@ internal class VideoTrackStaging(
     suspend fun encode(): StagedTrack.Encoded {
         val transport = ExportPlanner.transport(plan, decoded)
         val probe = codecs.budget.probeDecoder(context, source, track, transport.probedOutput)
+        val decoders = when (transport) {
+            EncodeTransport.PLANE -> DecoderChoice(images = probe.decoder, surface = null)
+            EncodeTransport.SURFACE -> DecoderChoice(images = null, surface = probe.decoder)
+            EncodeTransport.GL -> DecoderChoice(images = imageDecoder(), surface = probe.decoder)
+        }
         return try {
-            encodeBy(DecodePlan.of(track.samples, timeline.plan), transport, probe)
+            encodeBy(DecodePlan.of(track.samples, timeline.plan), transport, probe, decoders)
         } catch (mismatch: DecodeMismatch) {
             val total = ExportStageTotals.decodedOutputs(DecodePlan.Full, track.samples) + expected.frames.size
             meter.restart(ExportStage.VIDEO, ExportRestartReason.FULL_DECODE, total)
-            encodeBy(DecodePlan.Full, transport, probe)
+            encodeBy(DecodePlan.Full, transport, probe, decoders)
+        }
+    }
+
+    private suspend fun imageDecoder(): DeviceDecoder? {
+        if (!decoded.entersGlAsPlanes) return null
+        return try {
+            codecs.budget.probeDecoder(context, source, track, ProbeOutput.PLANE).decoder
+        } catch (unreadable: NoUsableDecoder) {
+            warn("No decoder gives readable planes, so frames enter through the external sampler", unreadable)
+            null
         }
     }
 
@@ -78,11 +97,8 @@ internal class VideoTrackStaging(
         decodePlan: DecodePlan,
         transport: EncodeTransport,
         probe: DecoderProbe,
+        decoders: DecoderChoice,
     ): StagedTrack.Encoded {
-        val decoders = when (transport.probedOutput) {
-            ProbeOutput.PLANE -> DecoderChoice(images = probe.decoder, surface = null)
-            ProbeOutput.SURFACE -> DecoderChoice(images = null, surface = probe.decoder)
-        }
         val decodedFrames = ExportStageSpan(
             meter,
             ExportStage.VIDEO,
