@@ -29,6 +29,11 @@ class TestClip(name: String) : AutoCloseable {
         frames = runBlocking { VideoTrack.open(targetContext, uri).use { it.index(DeviceFrameCodecs) }.frames }
     }
 
+    suspend fun videoTrack(): FileTrack {
+        val video = readTrackFormats(targetContext, uri).indexOfFirst { TrackKind.of(it) == TrackKind.VIDEO }
+        return readFileTracks(targetContext, uri, listOf(video)).single()
+    }
+
     fun delete() {
         file.delete()
     }

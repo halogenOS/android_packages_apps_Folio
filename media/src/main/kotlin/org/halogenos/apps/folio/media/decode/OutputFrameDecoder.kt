@@ -12,7 +12,6 @@ import android.media.MediaFormat
 import android.net.Uri
 import android.view.Surface
 import kotlin.time.Duration.Companion.microseconds
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.halogenos.apps.folio.core.video.SourceTime
 import org.halogenos.apps.folio.edit.video.TrackFormat
@@ -30,18 +29,18 @@ sealed interface DecoderOutput {
 
     class Rendered(override val surface: Surface) : DecoderOutput
 
-    data object Images : DecoderOutput {
+    sealed interface Unrendered : DecoderOutput {
         override val surface: Surface? get() = null
+    }
 
+    data object Images : Unrendered {
         override fun configure(format: MediaFormat) {
             format.setInteger(MediaFormat.KEY_COLOR_FORMAT, CodecCapabilities.COLOR_FormatYUV420Flexible)
             format.setInteger(MediaFormat.KEY_ROTATION, 0)
         }
     }
 
-    data object Buffers : DecoderOutput {
-        override val surface: Surface? get() = null
-    }
+    data object Buffers : Unrendered
 }
 
 class OutputFrameDecoder private constructor(
@@ -116,8 +115,15 @@ class OutputFrameDecoder private constructor(
     }
 
     suspend fun render(frame: DecodedFrame, atUs: Long = frame.presentationUs) = withContext(inbox.dispatcher) {
-        val timestamp = atUs.microseconds.inWholeNanoseconds
-        reportingCodecFailures { codec.releaseOutputBuffer(frame.buffer, timestamp) }
+        reportingCodecFailures { queueRendered(frame, atUs) }
+    }
+
+    internal suspend fun renderLast(frame: DecodedFrame) = withContext(inbox.dispatcher) {
+        reportingCodecFailures {
+            queueRendered(frame, frame.presentationUs)
+            flushPastRenderedFrame()
+        }
+        ended = true
     }
 
     suspend fun <R> readImage(frame: DecodedFrame, read: (Image) -> R): R = withContext(inbox.dispatcher) {
@@ -153,6 +159,18 @@ class OutputFrameDecoder private constructor(
             }
         }
     }
+
+    private fun queueRendered(frame: DecodedFrame, atUs: Long) =
+        codec.releaseOutputBuffer(frame.buffer, atUs.microseconds.inWholeNanoseconds)
+
+    private fun flushPastRenderedFrame() =
+        try {
+            codec.flush()
+        } catch (failure: MediaCodec.CodecException) {
+            throw failure
+        } catch (stopped: IllegalStateException) {
+            throw DecodeFailure.WithoutImage(decoder, stopped)
+        }
 
     private fun output(event: CodecEvent.Output): DecodedFrame? {
         decoded = true
@@ -191,7 +209,7 @@ class OutputFrameDecoder private constructor(
             priority: CodecPriority,
             output: DecoderOutput,
         ): OutputFrameDecoder {
-            val track = withContext(Dispatchers.IO) { VideoTrack.open(context, source) }
+            val track = openOnIo { VideoTrack.open(context, source) }
             return open(track, budget, priority, output)
         }
 
@@ -203,9 +221,9 @@ class OutputFrameDecoder private constructor(
             configuration: MediaFormat = track.format,
             candidate: DeviceDecoder? = null,
             inputEnd: SourceTime? = null,
-        ): OutputFrameDecoder = track.closingOnFailure {
+        ): OutputFrameDecoder = track.closingOnIoAfterFailure {
             val inbox = CodecInbox("output-frame-decoder")
-            inbox.closingOnFailure {
+            inbox.closingOnIoAfterFailure {
                 val configured = MediaFormat(configuration).apply {
                     setInteger(MediaFormat.KEY_ALLOW_FRAME_DROP, 0)
                     output.configure(this)

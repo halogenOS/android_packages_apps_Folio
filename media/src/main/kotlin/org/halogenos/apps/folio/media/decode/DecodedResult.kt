@@ -8,6 +8,7 @@ import android.media.MediaFormat
 import android.net.Uri
 import java.nio.ByteBuffer
 import kotlin.math.abs
+import org.halogenos.apps.folio.edit.output.EncoderInput
 import org.halogenos.apps.folio.media.StageProgress
 import org.halogenos.apps.folio.media.decode.plan.DECODED_FRAME_TOLERANCE_US
 
@@ -43,12 +44,16 @@ suspend fun CodecBudget.checkDecodedResult(
     result: Uri,
     track: FileTrack,
     expected: MediaFormat,
+    encodedFrom: EncoderInput,
     hdr10Plus: Hdr10PlusCheck?,
-) = decoding(context, result, track, DecoderOutput.Buffers) {
-    val first = next { true } ?: throw DecodeFailure.EndedBeforeFrame()
-    expected.checkDecodedContent(outputFormat(first).visible())
-    if (hdr10Plus == null) return@decoding drop(first)
-    var frame: DecodedFrame? = first
+) {
+    val first = firstDecodedFrame(context, result, track, encodedFrom.probedOutput, DecoderOutput.Buffers)
+    expected.checkDecodedContent(first.format, first.color)
+    if (hdr10Plus != null) decoding(context, result, track, DecoderOutput.Buffers) { checkEveryFrame(hdr10Plus) }
+}
+
+private suspend fun OutputFrameDecoder.checkEveryFrame(hdr10Plus: Hdr10PlusCheck) {
+    var frame = next { true }
     while (frame != null) {
         try {
             hdr10Plus.frame(frame.presentationUs, outputFormat(frame))

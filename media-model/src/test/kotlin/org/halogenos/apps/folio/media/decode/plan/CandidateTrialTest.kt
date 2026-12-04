@@ -13,7 +13,7 @@ import org.junit.Test
 class CandidateTrialTest {
     private class Rejected(name: String) : Exception(name)
 
-    private class Exhausted : Exception()
+    private class Exhausted(val rejections: List<Exception>) : Exception()
 
     private fun trial() =
         CandidateTrial(listOf("first", "second"), rejects = { it is Rejected }, exhausted = ::Exhausted)
@@ -56,6 +56,7 @@ class CandidateTrialTest {
             runBlocking { trial().firstUsable<Unit> { name -> throw Rejected(name) } }
         }
 
+        assertEquals(listOf("first", "second"), failure.rejections.map { it.message })
         assertEquals(listOf("first", "second"), failure.suppressed.map { it.message })
     }
 }

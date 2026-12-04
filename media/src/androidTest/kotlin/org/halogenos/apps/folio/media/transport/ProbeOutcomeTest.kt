@@ -4,6 +4,8 @@
 package org.halogenos.apps.folio.media.transport
 
 import org.halogenos.apps.folio.gpu.GlFailure
+import org.halogenos.apps.folio.media.decode.DecodeFailure
+import org.halogenos.apps.folio.media.decode.DeviceDecoder
 import org.halogenos.apps.folio.media.decode.NoUsableDecoder
 import org.halogenos.apps.folio.media.encode.EncoderCandidateFailure
 import org.junit.Assert.assertEquals
@@ -34,6 +36,8 @@ class ProbeOutcomeTest {
 
     @Test
     fun aProbeEncodeThatNoDecoderGivesImagesOfDecidesNothing() {
-        assertEquals(ProbeOutcome.UNDECIDED, NoUsableDecoder().probeOutcome)
+        val withoutImages = DecodeFailure.WithoutImage(DeviceDecoder("c2.android.avc.decoder", instances = 1))
+
+        assertEquals(ProbeOutcome.UNDECIDED, NoUsableDecoder(listOf(withoutImages)).probeOutcome)
     }
 }

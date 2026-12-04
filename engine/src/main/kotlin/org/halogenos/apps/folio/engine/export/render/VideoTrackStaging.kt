@@ -17,6 +17,7 @@ import org.halogenos.apps.folio.engine.export.progress.ExportWorkload
 import org.halogenos.apps.folio.logging.warn
 import org.halogenos.apps.folio.media.container.MuxedTrack
 import org.halogenos.apps.folio.media.container.PacketSpool
+import org.halogenos.apps.folio.media.decode.DecodedContentChanged
 import org.halogenos.apps.folio.media.decode.DecoderChoice
 import org.halogenos.apps.folio.media.decode.DecoderProbe
 import org.halogenos.apps.folio.media.decode.DeviceDecoder
@@ -67,8 +68,7 @@ internal class VideoTrackStaging(
     }
 
     suspend fun encode(): StagedTrack.Encoded {
-        val transport = ExportPlanner.transport(plan, decoded)
-        val probe = codecs.budget.probeDecoder(context, source, track, transport.probedOutput)
+        val (transport, probe) = probedTransport(ExportPlanner.transport(plan, decoded))
         val decoders = when (transport) {
             EncodeTransport.PLANE -> DecoderChoice(images = probe.decoder, surface = null)
             EncodeTransport.SURFACE -> DecoderChoice(images = null, surface = probe.decoder)
@@ -83,12 +83,26 @@ internal class VideoTrackStaging(
         }
     }
 
+    private suspend fun probedTransport(planned: EncodeTransport): Pair<EncodeTransport, DecoderProbe> =
+        try {
+            planned to codecs.budget.probeDecoder(context, source, track, planned.probedOutput)
+        } catch (changed: DecodedContentChanged) {
+            val surface = planned.throughSurface
+            if (!changed.difference.reportedPerOutput || surface == planned) throw changed
+            warn("The decoded planes state another color than the source, so frames pass a surface", changed)
+            surface to codecs.budget.probeDecoder(context, source, track, surface.probedOutput)
+        }
+
     private suspend fun imageDecoder(): DeviceDecoder? {
         if (!decoded.entersGlAsPlanes) return null
         return try {
             codecs.budget.probeDecoder(context, source, track, ProbeOutput.PLANE).decoder
         } catch (unreadable: NoUsableDecoder) {
             warn("No decoder gives readable planes, so frames enter through the external sampler", unreadable)
+            null
+        } catch (changed: DecodedContentChanged) {
+            if (!changed.difference.reportedPerOutput) throw changed
+            warn("The decoded planes state another color than the source, so frames enter sampled", changed)
             null
         }
     }

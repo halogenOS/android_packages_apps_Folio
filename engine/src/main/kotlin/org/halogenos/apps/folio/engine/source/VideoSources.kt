@@ -15,6 +15,7 @@ import org.halogenos.apps.folio.media.audio.source.SourceAudioTrack
 import org.halogenos.apps.folio.media.decode.DecodeFailure
 import org.halogenos.apps.folio.media.decode.DeviceDecoder
 import org.halogenos.apps.folio.media.decode.DeviceFrameCodecs
+import org.halogenos.apps.folio.media.decode.FileTrack
 import org.halogenos.apps.folio.media.decode.FrameCodecs
 import org.halogenos.apps.folio.media.decode.decoderInput
 import org.halogenos.apps.folio.media.decode.readFileTracks
@@ -24,6 +25,7 @@ import org.halogenos.apps.folio.media.decode.trackFormat
 class VideoSource(
     val uri: Uri,
     val facts: SourceFacts,
+    val videoTrack: FileTrack,
     val decoder: DeviceDecoder,
     val container: SourceContainer,
     val audio: SourceAudioTrack?,
@@ -45,5 +47,5 @@ suspend fun readVideoSource(context: Context, uri: Uri, codecs: FrameCodecs = De
     val container = readSourceContainer(context, uri)
     val audio = tracks.firstOrNull { it.format.trackFormat() is TrackFormat.Audio }
         ?.let { sourceAudioTrack(context, uri, it.index, it.format, it.samples, container) }
-    return VideoSource(uri, facts, decoder, container, audio)
+    return VideoSource(uri, facts, video, decoder, container, audio)
 }

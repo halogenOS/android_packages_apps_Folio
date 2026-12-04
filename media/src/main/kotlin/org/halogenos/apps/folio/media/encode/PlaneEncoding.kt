@@ -29,7 +29,13 @@ suspend fun VideoTrackJob.encodePlanes(events: EncodeEvents): VideoCodecRun {
                 if (copied == 1) events.encoderChosen(EncodeTransport.PLANE, session.name)
             }
             session.endInput(end)
-            VideoCodecRun(frames.decoder, session.name, session.drainToEnd(), framesByDecodedStrides = strides.toMap())
+            VideoCodecRun(
+                frames.decoder,
+                session.name,
+                session.candidate.input,
+                session.drainToEnd(),
+                framesByDecodedStrides = strides.toMap(),
+            )
         }
     }
 }

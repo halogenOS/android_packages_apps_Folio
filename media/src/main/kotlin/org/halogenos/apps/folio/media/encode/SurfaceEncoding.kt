@@ -27,7 +27,13 @@ suspend fun VideoTrackJob.encodeFromSurface(events: EncodeEvents): VideoCodecRun
                     frame.renderAtTime()
                 }
                 session.endInput(end)
-                VideoCodecRun(frames.decoder, session.name, drained.await(), hdr10Plus = forwarded.toMap())
+                VideoCodecRun(
+                    frames.decoder,
+                    session.name,
+                    session.candidate.input,
+                    drained.await(),
+                    hdr10Plus = forwarded.toMap(),
+                )
             }
         }
     }

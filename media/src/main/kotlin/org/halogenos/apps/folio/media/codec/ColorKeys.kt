@@ -9,19 +9,22 @@ import org.halogenos.apps.folio.edit.video.ColorRange
 import org.halogenos.apps.folio.edit.video.ColorStandard
 import org.halogenos.apps.folio.edit.video.ColorTransfer
 
-private class ColorKey<T>(val key: String, val unspecified: T, val values: Map<Int, T>) {
-    fun read(format: MediaFormat): T =
-        if (format.containsKey(key)) values[format.getInteger(key)] ?: unspecified else unspecified
+private const val UNSPECIFIED_COLOR_KEY_VALUE = 0
+
+private class ColorKey<T>(private val key: String, values: Map<Int, T>) {
+    private val codes = ColorCodes(UNSPECIFIED_COLOR_KEY_VALUE, values)
+
+    fun report(format: MediaFormat): ColorReport<T> =
+        if (format.containsKey(key)) codes.report(format.getInteger(key)) else ColorReport.Unstated
 
     fun write(format: MediaFormat, value: T) {
-        val code = values.entries.firstOrNull { it.value == value }?.key
+        val code = codes.codeOf(value)
         if (code == null) format.removeKey(key) else format.setInteger(key, code)
     }
 }
 
 private val standards = ColorKey(
     MediaFormat.KEY_COLOR_STANDARD,
-    ColorStandard.UNSPECIFIED,
     mapOf(
         MediaFormat.COLOR_STANDARD_BT709 to ColorStandard.BT709,
         MediaFormat.COLOR_STANDARD_BT601_PAL to ColorStandard.BT601_PAL,
@@ -32,7 +35,6 @@ private val standards = ColorKey(
 
 private val ranges = ColorKey(
     MediaFormat.KEY_COLOR_RANGE,
-    ColorRange.UNSPECIFIED,
     mapOf(
         MediaFormat.COLOR_RANGE_FULL to ColorRange.FULL,
         MediaFormat.COLOR_RANGE_LIMITED to ColorRange.LIMITED,
@@ -41,7 +43,6 @@ private val ranges = ColorKey(
 
 private val transfers = ColorKey(
     MediaFormat.KEY_COLOR_TRANSFER,
-    ColorTransfer.UNSPECIFIED,
     mapOf(
         MediaFormat.COLOR_TRANSFER_LINEAR to ColorTransfer.LINEAR,
         MediaFormat.COLOR_TRANSFER_SDR_VIDEO to ColorTransfer.SDR_VIDEO,
@@ -50,8 +51,11 @@ private val transfers = ColorKey(
     ),
 )
 
+val MediaFormat.reportedColor: ReportedColor
+    get() = ReportedColor(standards.report(this), ranges.report(this), transfers.report(this))
+
 val MediaFormat.colorDescription: ColorDescription
-    get() = ColorDescription(standards.read(this), ranges.read(this), transfers.read(this))
+    get() = reportedColor.description
 
 fun MediaFormat.writeColor(color: ColorDescription) {
     standards.write(this, color.standard)

@@ -3,15 +3,10 @@
 
 package org.halogenos.apps.folio.gpu.gl
 
-import android.graphics.ImageFormat
-import android.media.ImageReader
 import android.net.Uri
-import android.os.Handler
-import android.os.HandlerThread
 import android.view.Surface
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.runBlocking
 import org.halogenos.apps.folio.core.media.PixelSize
 import org.halogenos.apps.folio.core.video.Frame
@@ -20,11 +15,17 @@ import org.halogenos.apps.folio.core.video.FrameStep
 import org.halogenos.apps.folio.core.video.SourceTime
 import org.halogenos.apps.folio.gpu.YuvPlanes
 import org.halogenos.apps.folio.gpu.testing.targetContext
+import org.halogenos.apps.folio.media.decode.CodecBudget
+import org.halogenos.apps.folio.media.decode.CodecPriority
 import org.halogenos.apps.folio.media.decode.DecodeTarget
 import org.halogenos.apps.folio.media.decode.DeviceFrameCodecs
 import org.halogenos.apps.folio.media.decode.FrameDecoder
 import org.halogenos.apps.folio.media.decode.Rendered
+import org.halogenos.apps.folio.media.decode.TrackKind
 import org.halogenos.apps.folio.media.decode.VideoTrack
+import org.halogenos.apps.folio.media.decode.readFileTracks
+import org.halogenos.apps.folio.media.decode.readTrackFormats
+import org.halogenos.apps.folio.media.decode.whileDecodingImages
 
 class ClipFile(name: String) : AutoCloseable {
     private val file = File.createTempFile("clip", name, targetContext.cacheDir)
@@ -61,37 +62,21 @@ class ClipFile(name: String) : AutoCloseable {
         }
     }
 
+    suspend fun decodePlanes(count: Int, shown: suspend (Frame, YuvPlanes) -> Unit) {
+        val video = readTrackFormats(targetContext, uri).indexOfFirst { TrackKind.of(it) == TrackKind.VIDEO }
+        val track = readFileTracks(targetContext, uri, listOf(video)).single()
+        val budget = CodecBudget()
+        val read = budget.whileDecodingImages(targetContext, uri, track, CodecPriority.EXPORT) { decoder ->
+            for (frame in inOrder.take(count)) {
+                val decoded = checkNotNull(decoder.next { true }) { "The clip ended before $frame" }
+                check(decoded.time == frame.time) { "$frame was expected, ${decoded.time} was decoded" }
+                shown(frame, YuvPlanes(size).also { planes -> decoder.readImage(decoded, planes::copyFrom) })
+            }
+        }
+        checkNotNull(read) { "No priority outranks an export, so nothing revokes its lease" }
+    }
+
     override fun close() {
         check(file.delete()) { "$file was not deleted" }
-    }
-}
-
-class ImageFrames(size: PixelSize) : AutoCloseable {
-    private val thread = HandlerThread("image-frames").apply { start() }
-    private val images = ImageReader.newInstance(size.width, size.height, ImageFormat.YUV_420_888, MAX_IMAGES)
-    private val arrived = Channel<YuvPlanes>(Channel.UNLIMITED)
-
-    val surface: Surface get() = images.surface
-
-    init {
-        images.setOnImageAvailableListener(
-            { reader ->
-                generateSequence { reader.acquireNextImage() }.forEach { image ->
-                    image.use { arrived.trySend(YuvPlanes(size).apply { copyFrom(it) }).getOrThrow() }
-                }
-            },
-            Handler(thread.looper),
-        )
-    }
-
-    suspend fun next(): YuvPlanes = arrived.receive()
-
-    override fun close() {
-        images.close()
-        check(thread.quitSafely()) { "The image thread has quit already" }
-    }
-
-    private companion object {
-        const val MAX_IMAGES = 2
     }
 }

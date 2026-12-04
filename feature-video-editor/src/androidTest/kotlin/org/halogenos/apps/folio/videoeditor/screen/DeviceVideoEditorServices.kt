@@ -104,7 +104,7 @@ internal suspend fun Context.deviceVideoEditorServices(
         exports = ExportRegistry(FileActiveExportMarkers(File(directory, "markers")), scope, Clock.systemUTC()),
         sources = SourceReader { content -> readVideoSource(this, content.toUri()) },
         filmstrips = FilmstripFactory { source, filmstripScope, shown, exactAllowed ->
-            val frames = FilmstripSource(this, source.uri, source.facts.video, codecs)
+            val frames = FilmstripSource(this, source, codecs)
             Filmstrip(frames, spareMemory, filmstripScope, shown, exactAllowed)
         },
         saving = VideoEditorSaveServices(

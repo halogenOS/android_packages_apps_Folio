@@ -80,10 +80,18 @@ internal class ResultValidator(
                 is StagedTrack.Audio -> checkAudio(track, stage)
                 is StagedTrack.Encoded -> {
                     checkVideo(track, expected.tracks[index])
-                    val hdr10Plus = stage.run.hdr10Plus.takeIf { it.isNotEmpty() }?.let { forwarded ->
+                    val run = stage.run
+                    val hdr10Plus = run.hdr10Plus.takeIf { it.isNotEmpty() }?.let { forwarded ->
                         Hdr10PlusCheck(forwarded.entries.associate { it.key.us to it.value.toByteArray() }, checked())
                     }
-                    budget.checkDecodedResult(context, Uri.fromFile(result), track, stage.run.encoded.format, hdr10Plus)
+                    budget.checkDecodedResult(
+                        context,
+                        Uri.fromFile(result),
+                        track,
+                        expected = run.encoded.format,
+                        encodedFrom = run.input,
+                        hdr10Plus,
+                    )
                 }
                 is StagedTrack.Remuxed -> {
                     checkVideo(track, expected.tracks[index])

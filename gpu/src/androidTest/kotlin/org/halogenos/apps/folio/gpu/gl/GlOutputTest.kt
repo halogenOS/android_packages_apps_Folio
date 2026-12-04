@@ -33,26 +33,24 @@ class GlOutputTest {
         val packed = mutableListOf<ResultTime>()
         val planes = List(PLANES) { Difference() }
         onGl(budget) {
-            ImageFrames(clip.size).use { images ->
-                PlaneInput(this, clip.size, BT601_LIMITED).use { input ->
-                    PlaneOutput(this, clip.size, BT601_LIMITED).use { output ->
-                        val format =
-                            WorkingFormat.choose(clip.size, budget, capabilities, FramePrecision.ABOVE_EIGHT_BIT)
-                        FrameGraph(this, clip.size, passes = emptyList(), format).use { graph ->
-                            fun takeOldest() = output.takeOldest { frame ->
-                                val unpacked = YuvPlanes(clip.size).also(frame::copyInto)
-                                planes.addPlanes(sources.getValue(frame.time), unpacked)
-                                packed += frame.time
-                            }
-                            clip.decode(clip.frames.count, images.surface) { frame ->
-                                val time = ResultTime(frame.time.us)
-                                val source = images.next().also { sources[time] = it }
-                                input.upload(source)
-                                graph.render(input, output, time, FrameTime.Source)
-                                if (!output.accepts) takeOldest()
-                            }
-                            while (output.waiting > 0) takeOldest()
+            PlaneInput(this, clip.size, BT601_LIMITED).use { input ->
+                PlaneOutput(this, clip.size, BT601_LIMITED).use { output ->
+                    val format =
+                        WorkingFormat.choose(clip.size, budget, capabilities, FramePrecision.ABOVE_EIGHT_BIT)
+                    FrameGraph(this, clip.size, passes = emptyList(), format).use { graph ->
+                        fun takeOldest() = output.takeOldest { frame ->
+                            val unpacked = YuvPlanes(clip.size).also(frame::copyInto)
+                            planes.addPlanes(sources.getValue(frame.time), unpacked)
+                            packed += frame.time
                         }
+                        clip.decodePlanes(clip.frames.count) { frame, source ->
+                            val time = ResultTime(frame.time.us)
+                            sources[time] = source
+                            input.upload(source)
+                            graph.render(input, output, time, FrameTime.Source)
+                            if (!output.accepts) takeOldest()
+                        }
+                        while (output.waiting > 0) takeOldest()
                     }
                 }
             }

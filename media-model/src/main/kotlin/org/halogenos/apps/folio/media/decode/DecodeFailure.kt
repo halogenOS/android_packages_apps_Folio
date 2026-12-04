@@ -3,11 +3,8 @@
 
 package org.halogenos.apps.folio.media.decode
 
-import android.media.MediaCodec
 import org.halogenos.apps.folio.core.failure.ClassifiedFailure
 import org.halogenos.apps.folio.core.failure.FailureClass
-import org.halogenos.apps.folio.media.codec.CodecFailureKind
-import org.halogenos.apps.folio.media.codec.codecFailureKind
 
 sealed class DecodeFailure(message: String?, cause: Exception?, override val failureClass: FailureClass) :
     Exception(message, cause),
@@ -19,7 +16,8 @@ sealed class DecodeFailure(message: String?, cause: Exception?, override val fai
 
     class Protected : DecodeFailure("The video track is encrypted", cause = null, FailureClass.UNSUPPORTED_CONTENT)
 
-    class CodecFailed(cause: Exception) : DecodeFailure(message = null, cause, FailureClass.ENCODER)
+    class CodecFailed(cause: Exception, val permanent: Boolean) :
+        DecodeFailure(message = null, cause, FailureClass.ENCODER)
 
     class EndedBeforeFrame : DecodeFailure(
         "The video track ended before the requested frame",
@@ -33,11 +31,12 @@ sealed class DecodeFailure(message: String?, cause: Exception?, override val fai
     class Missing(mime: String?) :
         CodecUnavailable("The device lists no decoder for $mime", cause = null, FailureClass.UNSUPPORTED_CONTENT)
 
-    class Refused(cause: Exception) : CodecUnavailable(message = null, cause, FailureClass.UNSUPPORTED_CONTENT)
+    class Refused(cause: Exception, val permanent: Boolean) :
+        CodecUnavailable(message = null, cause, FailureClass.UNSUPPORTED_CONTENT)
 
-    class WithoutImage(decoder: DeviceDecoder) : CodecUnavailable(
+    class WithoutImage(decoder: DeviceDecoder, cause: Exception? = null) : CodecUnavailable(
         "${decoder.name} gives no readable image of its frames",
-        cause = null,
+        cause,
         FailureClass.ENCODER,
     )
 
@@ -48,24 +47,3 @@ sealed class DecodeFailure(message: String?, cause: Exception?, override val fai
 
     class Exhausted(decoder: DeviceDecoder) : Scarce("Every instance of ${decoder.name} is leased", cause = null)
 }
-
-internal fun Exception.asStartFailure(): DecodeFailure.CodecUnavailable =
-    if (codecFailureKind == CodecFailureKind.RESOURCES_LOST) {
-        DecodeFailure.ResourcesLost(this)
-    } else {
-        DecodeFailure.Refused(this)
-    }
-
-internal fun MediaCodec.CodecException.asRunFailure(): DecodeFailure =
-    if (codecFailureKind == CodecFailureKind.RESOURCES_LOST) {
-        DecodeFailure.ResourcesLost(this)
-    } else {
-        DecodeFailure.CodecFailed(this)
-    }
-
-internal inline fun <R> reportingCodecFailures(block: () -> R): R =
-    try {
-        block()
-    } catch (failure: MediaCodec.CodecException) {
-        throw failure.asRunFailure()
-    }

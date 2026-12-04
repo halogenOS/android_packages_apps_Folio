@@ -93,15 +93,6 @@ class CodecBudget {
         }
     }
 
-    suspend fun <R> whileLeased(priority: CodecPriority, decoder: DeviceDecoder, block: suspend () -> R): R? {
-        val lease = lease(priority, decoder)
-        try {
-            return lease.untilRevoked(block)
-        } finally {
-            lease.release()
-        }
-    }
-
     suspend fun reclaim(priority: CodecPriority): Boolean {
         val yielding = live.value.filter { priority outranks it.priority }
         yielding.forEach(CodecLease::revoke)

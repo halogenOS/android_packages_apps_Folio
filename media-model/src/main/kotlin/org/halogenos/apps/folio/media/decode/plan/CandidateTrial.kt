@@ -6,7 +6,7 @@ package org.halogenos.apps.folio.media.decode.plan
 class CandidateTrial<C>(
     private val candidates: List<C>,
     private val rejects: (Exception) -> Boolean,
-    private val exhausted: () -> Exception,
+    private val exhausted: (rejections: List<Exception>) -> Exception,
 ) {
     suspend fun <T> firstUsable(attempt: suspend (C) -> T): T {
         val rejections = mutableListOf<Exception>()
@@ -18,6 +18,6 @@ class CandidateTrial<C>(
                 rejections += failure
             }
         }
-        throw exhausted().apply { rejections.forEach(::addSuppressed) }
+        throw exhausted(rejections).apply { rejections.forEach(::addSuppressed) }
     }
 }

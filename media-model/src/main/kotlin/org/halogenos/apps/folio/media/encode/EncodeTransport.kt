@@ -17,4 +17,7 @@ enum class EncodeTransport(val probedOutput: ProbeOutput) {
 
     @SerialName("gl")
     GL(ProbeOutput.SURFACE),
+    ;
+
+    val throughSurface: EncodeTransport get() = if (probedOutput == ProbeOutput.SURFACE) this else SURFACE
 }

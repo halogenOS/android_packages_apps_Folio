@@ -24,19 +24,6 @@ import org.halogenos.apps.folio.core.memory.SpareMemory
 import org.halogenos.apps.folio.core.video.SourceTime
 import org.halogenos.apps.folio.media.decode.DecodeFailure
 
-private enum class AfterTileFailure {
-    NEXT_GROUP,
-    NEXT_FILL,
-    NEVER,
-}
-
-private val DecodeFailure.afterTileFailure: AfterTileFailure
-    get() = when (this) {
-        is DecodeFailure.CodecFailed, is DecodeFailure.EndedBeforeFrame -> AfterTileFailure.NEXT_GROUP
-        is DecodeFailure.Missing, is DecodeFailure.Protected, is DecodeFailure.WithoutVideo -> AfterTileFailure.NEVER
-        is DecodeFailure.CodecUnavailable, is DecodeFailure.SourceUnreadable -> AfterTileFailure.NEXT_FILL
-    }
-
 private class TileGroup(val keyframe: SourceTime, val frames: Set<SourceTime>)
 
 data class FilmstripFailure(val accuracy: TileAccuracy, val cause: DecodeFailure)

@@ -93,7 +93,7 @@ internal suspend fun AppServices.composeVideoEditor(application: Application): V
         exports = exports,
         sources = SourceReader { content -> readVideoSource(application, content.toUri()) },
         filmstrips = FilmstripFactory { source, scope, shown, exactAllowed ->
-            val frames = FilmstripSource(application, source.uri, source.facts.video, codecs)
+            val frames = FilmstripSource(application, source, codecs)
             Filmstrip(frames, spareMemory, scope, shown, exactAllowed)
         },
         saving = VideoEditorSaveServices(

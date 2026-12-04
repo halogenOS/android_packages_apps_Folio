@@ -80,7 +80,7 @@ suspend fun VideoTrackJob.encodeThroughGl(gl: GlExport, source: PixelSize, event
                 events.encoderChosen(EncodeTransport.GL, session.name)
             }.let {
                 rendered = it
-                VideoCodecRun(it.decoder, session.name, it.encoded)
+                VideoCodecRun(it.decoder, session.name, session.candidate.input, it.encoded)
             }
         }
         val run = checkNotNull(rendered) { "The GPU stage encoded without rendering" }

@@ -14,21 +14,18 @@ import org.halogenos.apps.folio.core.media.PixelSize
 import org.halogenos.apps.folio.core.video.SourceTime
 import org.halogenos.apps.folio.edit.video.DecodedLayout
 import org.halogenos.apps.folio.edit.video.TrackFormat
+import org.halogenos.apps.folio.engine.source.VideoSource
 import org.halogenos.apps.folio.gpu.sdrYuvEncoding
 import org.halogenos.apps.folio.media.decode.CodecBudget
 import org.halogenos.apps.folio.media.decode.CodecPriority
 import org.halogenos.apps.folio.media.decode.DecodeFailure
-import org.halogenos.apps.folio.media.decode.DeviceFrameCodecs
-import org.halogenos.apps.folio.media.decode.FrameCodecs
-import org.halogenos.apps.folio.media.decode.decoderFor
+import org.halogenos.apps.folio.media.decode.DeviceDecoder
+import org.halogenos.apps.folio.media.decode.whileDecodingImages
 
-class FilmstripSource(
-    private val context: Context,
-    private val uri: Uri,
-    private val video: TrackFormat.Video,
-    private val budget: CodecBudget,
-    private val codecs: FrameCodecs = DeviceFrameCodecs,
-) {
+class FilmstripSource(private val context: Context, private val source: VideoSource, private val budget: CodecBudget) {
+    private val uri: Uri = source.uri
+    private val video: TrackFormat.Video = source.facts.video
+
     internal val exactTiles: ExactTiles? = video.color.sdrYuvEncoding(video.size)
         ?.takeIf { video.layout == DecodedLayout.SDR_EIGHT_BIT_420 }
         ?.let { ExactTiles(YuvToArgb(it)) }
@@ -36,13 +33,14 @@ class FilmstripSource(
     internal suspend fun openSyncTiles(): SyncTiles = SyncTiles(withContext(Dispatchers.IO) { openRetriever() })
 
     internal inner class ExactTiles(private val colors: YuvToArgb) {
-        suspend fun <R> whileLeased(tile: PixelSize, block: suspend (TileDecoder) -> R): R? {
-            val shape = TileShape(video.rotation, tile, video.size, colors)
-            val decoder = codecs.decoderFor(context, uri)
-            return budget.whileLeased(CodecPriority.BACKGROUND, decoder) {
-                TileDecoder.decoding(context, uri, codecs, shape, block)
+        @Volatile
+        private var decoderGivingImages: DeviceDecoder? = null
+
+        suspend fun <R> whileLeased(tile: PixelSize, block: suspend (TileDecoder) -> R): R? =
+            budget.whileDecodingImages(context, uri, source.videoTrack, CodecPriority.BACKGROUND, decoderGivingImages) {
+                decoderGivingImages = it.decoder
+                block(TileDecoder(it, TileShape(video.rotation, tile, colors)))
             }
-        }
     }
 
     private fun openRetriever(): MediaMetadataRetriever {

@@ -63,6 +63,7 @@ class Hdr10PlusMetadata(bytes: ByteArray) {
 data class VideoCodecRun(
     val decoder: String,
     val encoder: String,
+    val input: EncoderInput,
     val encoded: EncodedVideo,
     val framesByDecodedStrides: Map<YuvStrides, Long> = emptyMap(),
     val hdr10Plus: Map<ResultTime, Hdr10PlusMetadata> = emptyMap(),

@@ -82,19 +82,16 @@ class GlIdentityTest {
         val read = mutableListOf<Int>()
         val colors = Difference()
         onGl(budget) {
-            ImageFrames(clip.size).use { images ->
-                PlaneInput(this, clip.size, BT601_LIMITED).use { input ->
-                    ReadbackTarget(this, clip.size).use { target ->
-                        identityGraph(clip.size, format).use { graph ->
-                            clip.decode(clip.frames.count, images.surface) { frame ->
-                                val planes = images.next()
-                                input.upload(planes)
-                                graph.render(input, target, ResultTime(frame.time.us), FrameTime.Source)
-                                val readback = target.argbImage()
-                                decoded += planes.inspectionIndex()
-                                read += readback.inspectionIndex()
-                                colors.addRgb(planes, readback, BT601_LIMITED)
-                            }
+            PlaneInput(this, clip.size, BT601_LIMITED).use { input ->
+                ReadbackTarget(this, clip.size).use { target ->
+                    identityGraph(clip.size, format).use { graph ->
+                        clip.decodePlanes(clip.frames.count) { frame, planes ->
+                            input.upload(planes)
+                            graph.render(input, target, ResultTime(frame.time.us), FrameTime.Source)
+                            val readback = target.argbImage()
+                            decoded += planes.inspectionIndex()
+                            read += readback.inspectionIndex()
+                            colors.addRgb(planes, readback, BT601_LIMITED)
                         }
                     }
                 }
