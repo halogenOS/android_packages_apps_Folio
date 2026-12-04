@@ -50,6 +50,31 @@ class ExportEstimateTest {
     }
 
     @Test
+    fun aRemuxWithoutAudioIsAsLargeAsTheCopiedVideoSamples() {
+        val silent = sourceFacts(audio = false)
+        val plan = exportPlan(silent, trimmedCuts(silent, FRAMES_PER_SYNC * FRAME_US, silent.duration.us))
+        val estimate = ExportEstimate.of(RenderRequest(silent.identity, plan, RenderedKind.VIDEO), silent, MP4)
+
+        assertEquals(ExportRoute.REMUX, estimate.route)
+        assertEquals(ByteSize(FRAMES_PER_SYNC * SAMPLE_BYTES.toLong()), estimate.size)
+    }
+
+    @Test
+    fun anEncodeWithoutAudioUsesOnlyTheVideoRate() {
+        val silent = sourceFacts(audio = false)
+        val rate = BitRate(3_000_000)
+        val plan = exportPlan(silent, settings = originalSettings(silent).copy(videoBitrate = rate))
+        val estimate = ExportEstimate.of(RenderRequest(silent.identity, plan, RenderedKind.VIDEO), silent, MP4)
+
+        assertEquals(SizeEstimate.encoded(silent.duration, listOf(rate)), estimate.size)
+    }
+
+    @Test
+    fun noEncodedTrackTakesNoBytes() {
+        assertEquals(ByteSize.ZERO, SizeEstimate.encoded(MediaDuration(3_000_000), emptyList()))
+    }
+
+    @Test
     fun encodedSizesAddOnePercentOfContainerOverhead() {
         val halfSecond = MediaDuration(500_000)
         val payload = 2_000_000L / Byte.SIZE_BITS / 2

@@ -29,6 +29,7 @@ object SizeEstimate {
 
     fun encoded(duration: MediaDuration, rates: List<BitRate>): ByteSize {
         val bitsPerSecond = rates.fold(0L) { total, rate -> Math.addExact(total, rate.bitsPerSecond) }
+        if (bitsPerSecond == 0L) return ByteSize.ZERO
         val bits = duration.duration.ticksAt(bitsPerSecond, TickRounding.UP)
         val payload = ceilingDivide(bits, Byte.SIZE_BITS.toLong())
         return ByteSize(Math.addExact(payload, ceilingDivide(payload, CONTAINER_OVERHEAD_DIVISOR)))
